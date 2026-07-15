@@ -24,16 +24,16 @@
 | 1 | TASK-001 | Bootstrap solution and project references | SDD-001 (ADR-001) | NFR-002 | None | VERIFIED |
 | 2 | TASK-002 | Domain: Holiday entity and invariants | SDD-001 | FR-001, DATA-001, NFR-002 | TASK-001 | VERIFIED |
 | 3 | TASK-003 | Application: ports and query/result DTOs | SDD-001 | FR-001, FR-002, FR-003, FR-004, FR-005, DATA-002, NFR-007 | TASK-001, TASK-002 | VERIFIED |
-| 4 | TASK-004 | Application: HolidayService.CreateAsync | SDD-001 | FR-001 | TASK-003 | DONE |
-| 5 | TASK-005 | Application: HolidayService GetByIdAsync/GetPagedAsync | SDD-001 | FR-002, UI-002, UI-005, UI-006 | TASK-004 | BLOCKED |
+| 4 | TASK-004 | Application: HolidayService.CreateAsync | SDD-001 | FR-001 | TASK-003 | VERIFIED |
+| 5 | TASK-005 | Application: HolidayService GetByIdAsync/GetPagedAsync | SDD-001 | FR-002, UI-002, UI-005, UI-006 | TASK-004 | READY |
 | 6 | TASK-006 | Application: HolidayService.UpdateAsync | SDD-001 | FR-003 | TASK-005 | BLOCKED |
 | 7 | TASK-007 | Application: HolidayService.DeleteAsync | SDD-001 | FR-004 | TASK-006 | BLOCKED |
 | 8 | TASK-008 | Application: HolidaySynchronizationService.SynchronizeAsync | SDD-001 | FR-005, DATA-002, NFR-007 | TASK-007 | BLOCKED |
-| 9 | TASK-009 | Infrastructure: DbContext, EF mapping and initial migration | SDD-002 | DATA-001, NFR-004, DEL-002 | TASK-003 | DONE |
-| 10 | TASK-010 | Infrastructure: HolidayRepository implementation | SDD-002 | DATA-001, DATA-002, NFR-004 | TASK-009 | BLOCKED |
+| 9 | TASK-009 | Infrastructure: DbContext, EF mapping and initial migration | SDD-002 | DATA-001, NFR-004, DEL-002 | TASK-003 | VERIFIED |
+| 10 | TASK-010 | Infrastructure: HolidayRepository implementation | SDD-002 | DATA-001, DATA-002, NFR-004 | TASK-009 | READY |
 | 11 | TASK-011 | Infrastructure: transactional synchronization batch | SDD-002 | DATA-002, NFR-004 | TASK-010 | BLOCKED |
-| 12 | TASK-012 | Infrastructure: external holiday API client (raw fetch) | SDD-003 | INT-001 | TASK-001, TASK-003 | DONE |
-| 13 | TASK-013 | Infrastructure: external holiday date resolution mapping | SDD-003 | FR-005, INT-001, INT-002, DATA-002 | TASK-012 | BLOCKED |
+| 12 | TASK-012 | Infrastructure: external holiday API client (raw fetch) | SDD-003 | INT-001 | TASK-001, TASK-003 | VERIFIED |
+| 13 | TASK-013 | Infrastructure: external holiday date resolution mapping | SDD-003 | FR-005, INT-001, INT-002, DATA-002 | TASK-012 | READY |
 | 14 | TASK-014 | Infrastructure: external API HTTP resilience | SDD-003 | INT-001, INT-002, OPT-001 | TASK-013 | BLOCKED |
 | 15 | TASK-015 | Worker: BackgroundService orchestration | SDD-003 | FR-005, INT-002, DATA-002 | TASK-008, TASK-011, TASK-014 | BLOCKED |
 | 16 | TASK-016 | API: bootstrap, DI wiring and startup migration | SDD-004 | NFR-006, DEL-002 | TASK-007, TASK-011 | BLOCKED |
