@@ -1,63 +1,41 @@
-<h1>Holiday management</h1>
+<main class="page-shell">
+  <header class="page-header">
+    <div class="page-title-icon" aria-hidden="true"><mat-icon>event_note</mat-icon></div>
+    <div><h1>Gestão de feriados</h1><p>Consulte, filtre, edite e exclua os feriados cadastrados.</p></div>
+  </header>
 
-<label>
-  Nome
-  <input aria-label="Filtrar por nome" type="text" [value]="nameFilter()" (change)="nameChanged($any($event.target).value)" />
-</label>
-<label>
-  Data
-  <input aria-label="Filtrar por data" type="date" [value]="dateFilter()" (change)="dateChanged($any($event.target).value)" />
-</label>
+  <mat-card class="filters-card" appearance="outlined">
+    <mat-card-header><mat-card-title>Filtros</mat-card-title><mat-card-subtitle>Encontre feriados por nome ou data</mat-card-subtitle></mat-card-header>
+    <mat-card-content>
+      <form class="filters-form" (submit)="$event.preventDefault(); applyFilters()">
+        <mat-form-field appearance="outline"><mat-label>Nome do feriado</mat-label><mat-icon matPrefix>search</mat-icon><input matInput aria-label="Nome do feriado" type="text" [value]="nameFilter()" (change)="nameChanged($any($event.target).value)" /></mat-form-field>
+        <mat-form-field appearance="outline"><mat-label>Data</mat-label><mat-icon matPrefix>calendar_today</mat-icon><input matInput aria-label="Data do feriado" type="date" [value]="dateFilter()" (change)="dateChanged($any($event.target).value)" /></mat-form-field>
+        <div class="filter-actions">
+          <button mat-flat-button type="submit"><mat-icon>search</mat-icon>Buscar</button>
+          <button mat-stroked-button type="button" aria-label="Limpar filtros" (click)="clearFilters()"><mat-icon>filter_alt_off</mat-icon>Limpar filtros</button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
 
-@if (loading()) {
-  <p role="progressbar">Carregando feriados...</p>
-} @else if (error()) {
-  <p role="alert">{{ error() }}</p>
-} @else if (items().length === 0) {
-  <p data-state="empty">Nenhum feriado encontrado.</p>
-}
-
-<table mat-table [dataSource]="items()">
-  <ng-container matColumnDef="date">
-    <th mat-header-cell *matHeaderCellDef>Data</th>
-    <td mat-cell *matCellDef="let holiday">{{ formatCivilDate(holiday.date) }}</td>
-  </ng-container>
-
-  <ng-container matColumnDef="name">
-    <th mat-header-cell *matHeaderCellDef>Nome</th>
-    <td mat-cell *matCellDef="let holiday">{{ holiday.name }}</td>
-  </ng-container>
-
-  <ng-container matColumnDef="type">
-    <th mat-header-cell *matHeaderCellDef>Tipo</th>
-    <td mat-cell *matCellDef="let holiday">{{ holiday.type }}</td>
-  </ng-container>
-
-  <ng-container matColumnDef="actions">
-    <th mat-header-cell *matHeaderCellDef>Ações</th>
-    <td mat-cell *matCellDef="let holiday">
-      <button mat-button type="button" [attr.aria-label]="'Editar ' + holiday.name" (click)="edit(holiday)">
-        Editar
-      </button>
-      <button
-        mat-button
-        type="button"
-        [attr.aria-label]="'Excluir ' + holiday.name"
-        (click)="deleteHoliday(holiday)"
-      >
-        Excluir
-      </button>
-    </td>
-  </ng-container>
-
-  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-  <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-</table>
-
-<mat-paginator
-  [length]="totalCount()"
-  [pageIndex]="pageIndex()"
-  [pageSize]="5"
-  [hidePageSize]="true"
-  (page)="pageChanged($event)"
-></mat-paginator>
+  <mat-card class="results-card" appearance="outlined">
+    @if (loading()) { <mat-progress-bar mode="indeterminate" aria-label="Carregando feriados"></mat-progress-bar> }
+    <mat-card-header class="results-header"><div><mat-card-title>Feriados nacionais</mat-card-title><mat-card-subtitle>{{ totalCount() }} {{ totalCount() === 1 ? 'registro' : 'registros' }}</mat-card-subtitle></div></mat-card-header>
+    <mat-card-content class="results-content">
+      @if (error()) { <div class="state-panel error-state" role="alert"><mat-icon aria-hidden="true">error_outline</mat-icon><div><strong>Não foi possível concluir a operação</strong><p>{{ error() }}</p></div></div> }
+      @if (!loading() && !error() && items().length === 0) { <div class="state-panel empty-state" data-state="empty"><mat-icon aria-hidden="true">event_busy</mat-icon><div><strong>Nenhum feriado encontrado</strong><p>Ajuste os filtros e tente novamente.</p></div></div> }
+      @if (items().length > 0) {
+        <div class="table-scroll" tabindex="0" aria-label="Tabela de feriados">
+          <table mat-table [dataSource]="items()">
+            <ng-container matColumnDef="date"><th mat-header-cell *matHeaderCellDef>Data</th><td mat-cell *matCellDef="let holiday" class="date-cell">{{ formatCivilDate(holiday.date) }}</td></ng-container>
+            <ng-container matColumnDef="name"><th mat-header-cell *matHeaderCellDef>Nome</th><td mat-cell *matCellDef="let holiday" class="name-cell">{{ holiday.name }}</td></ng-container>
+            <ng-container matColumnDef="type"><th mat-header-cell *matHeaderCellDef>Tipo</th><td mat-cell *matCellDef="let holiday"><span class="type-badge">{{ holiday.type || 'Não informado' }}</span></td></ng-container>
+            <ng-container matColumnDef="actions"><th mat-header-cell *matHeaderCellDef class="actions-header">Ações</th><td mat-cell *matCellDef="let holiday" class="actions-cell"><button mat-icon-button type="button" matTooltip="Editar" [attr.aria-label]="'Editar feriado ' + holiday.name" (click)="edit(holiday)"><mat-icon>edit</mat-icon></button><button mat-icon-button type="button" matTooltip="Excluir" class="danger-action" [attr.aria-label]="'Excluir feriado ' + holiday.name" (click)="deleteHoliday(holiday)"><mat-icon>delete</mat-icon></button></td></ng-container>
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr><tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+          </table>
+        </div>
+      }
+    </mat-card-content>
+    @if (items().length > 0) { <mat-card-actions class="paginator-wrap"><mat-paginator aria-label="Paginação de feriados" [length]="totalCount()" [pageIndex]="pageIndex()" [pageSize]="5" [hidePageSize]="true" (page)="pageChanged($event)"></mat-paginator></mat-card-actions> }
+  </mat-card>
+</main>

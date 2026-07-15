@@ -38,6 +38,17 @@ describe('HolidayListComponent grid and pagination', () => {
     expect(paginator.componentInstance.pageIndex).toBe(0);
   });
 
+  it('presents the page, filters and actions with accessible Portuguese labels', () => {
+    expect(fixture.nativeElement.textContent).toContain('Gestão de feriados');
+    expect(fixture.nativeElement.textContent).toContain('Feriados nacionais');
+    expect(fixture.debugElement.query(By.css('[aria-label="Nome do feriado"]'))).not.toBeNull();
+    expect(fixture.debugElement.query(By.css('[aria-label="Data do feriado"]'))).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('button[type="submit"]').textContent).toContain('Buscar');
+    expect(fixture.nativeElement.querySelector('[aria-label="Limpar filtros"]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('[aria-label="Editar feriado Natal 1"]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('[aria-label="Excluir feriado Natal 1"]')).not.toBeNull();
+  });
+
   it('requests the corresponding one-based backend page when pagination changes', () => {
     api.getPaged.mockReturnValue(of({ ...firstPage, page: 2 }));
     const paginator = fixture.debugElement.query(By.css('mat-paginator'));
@@ -52,7 +63,7 @@ describe('HolidayListComponent grid and pagination', () => {
     const updated = { ...firstPage.items[0], name: 'Natal atualizado' };
     dialog.open.mockReturnValue({ afterClosed: () => of(updated) });
 
-    fixture.debugElement.query(By.css('[aria-label="Editar Natal 1"]')).nativeElement.click();
+    fixture.debugElement.query(By.css('[aria-label="Editar feriado Natal 1"]')).nativeElement.click();
     fixture.detectChanges();
 
     expect(dialog.open).toHaveBeenCalledWith(expect.anything(), { data: firstPage.items[0] });
@@ -63,7 +74,7 @@ describe('HolidayListComponent grid and pagination', () => {
     const paginator = fixture.debugElement.query(By.css('mat-paginator'));
     paginator.componentInstance.page.emit({ pageIndex: 1, pageSize: 5, length: 12 });
     fixture.detectChanges();
-    const input: HTMLInputElement = fixture.debugElement.query(By.css('[aria-label="Filtrar por nome"]')).nativeElement;
+    const input: HTMLInputElement = fixture.debugElement.query(By.css('[aria-label="Nome do feriado"]')).nativeElement;
 
     input.value = 'natal';
     input.dispatchEvent(new Event('change'));
@@ -74,8 +85,8 @@ describe('HolidayListComponent grid and pagination', () => {
   });
 
   it('sends name and civil-date filters together without local filtering', () => {
-    const name: HTMLInputElement = fixture.debugElement.query(By.css('[aria-label="Filtrar por nome"]')).nativeElement;
-    const date: HTMLInputElement = fixture.debugElement.query(By.css('[aria-label="Filtrar por data"]')).nativeElement;
+    const name: HTMLInputElement = fixture.debugElement.query(By.css('[aria-label="Nome do feriado"]')).nativeElement;
+    const date: HTMLInputElement = fixture.debugElement.query(By.css('[aria-label="Data do feriado"]')).nativeElement;
     name.value = 'Natal';
     name.dispatchEvent(new Event('change'));
     date.value = '2026-12-25';
@@ -87,6 +98,18 @@ describe('HolidayListComponent grid and pagination', () => {
       name: 'Natal',
       date: '2026-12-25',
     });
+  });
+
+  it('clears both filters and returns to the first server-side page', () => {
+    fixture.componentInstance.nameChanged('Natal');
+    fixture.componentInstance.dateChanged('2026-12-25');
+
+    fixture.nativeElement.querySelector('[aria-label="Limpar filtros"]').click();
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.nameFilter()).toBe('');
+    expect(fixture.componentInstance.dateFilter()).toBe('');
+    expect(api.getPaged).toHaveBeenLastCalledWith({ page: 1, pageSize: 5 });
   });
 
   it('shows loading while a list request is pending and hides it on success', () => {
@@ -131,7 +154,7 @@ describe('HolidayListComponent grid and pagination', () => {
   it('does not delete or mutate the grid when confirmation is cancelled', () => {
     dialog.open.mockReturnValue({ afterClosed: () => of(false) });
 
-    fixture.debugElement.query(By.css('[aria-label="Excluir Natal 1"]')).nativeElement.click();
+    fixture.debugElement.query(By.css('[aria-label="Excluir feriado Natal 1"]')).nativeElement.click();
     fixture.detectChanges();
 
     expect(api.delete).not.toHaveBeenCalled();
@@ -142,7 +165,7 @@ describe('HolidayListComponent grid and pagination', () => {
     dialog.open.mockReturnValue({ afterClosed: () => of(true) });
     api.delete.mockReturnValue(of(undefined));
 
-    fixture.debugElement.query(By.css('[aria-label="Excluir Natal 1"]')).nativeElement.click();
+    fixture.debugElement.query(By.css('[aria-label="Excluir feriado Natal 1"]')).nativeElement.click();
     fixture.detectChanges();
 
     expect(api.delete).toHaveBeenCalledWith(1);

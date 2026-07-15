@@ -1,16 +1,23 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { Holiday, HolidayApiService } from './holiday-api.service';
 import { HolidayEditDialogComponent } from './holiday-edit-dialog.component';
 import { ConfirmDialogComponent } from '../../shared/confirm-dialog.component';
 
 @Component({
   selector: 'app-holiday-list',
-  imports: [MatTableModule, MatPaginatorModule, MatButtonModule],
+  imports: [MatTableModule, MatPaginatorModule, MatButtonModule, MatCardModule, MatFormFieldModule, MatIconModule, MatInputModule, MatProgressBarModule, MatTooltipModule],
   templateUrl: './holiday-list.component.html',
+  styleUrl: './holiday-list.component.scss',
 })
 export class HolidayListComponent implements OnInit {
   private static readonly pageSize = 5;
@@ -41,6 +48,14 @@ export class HolidayListComponent implements OnInit {
 
   dateChanged(value: string): void {
     this.dateFilter.set(value);
+    this.loadPage(0);
+  }
+
+  applyFilters(): void { this.loadPage(0); }
+
+  clearFilters(): void {
+    this.nameFilter.set('');
+    this.dateFilter.set('');
     this.loadPage(0);
   }
 

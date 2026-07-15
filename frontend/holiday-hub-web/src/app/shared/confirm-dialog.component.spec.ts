@@ -16,6 +16,8 @@ describe('ConfirmDialogComponent', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.textContent).toContain('Natal');
+    expect(fixture.nativeElement.textContent).toContain('Esta ação não poderá ser desfeita');
+    expect(fixture.nativeElement.querySelector('[aria-label="Confirmar exclusão de Natal"]')).not.toBeNull();
     fixture.componentInstance.confirm();
     expect(dialogRef.close).toHaveBeenCalledWith(true);
     fixture.componentInstance.cancel();

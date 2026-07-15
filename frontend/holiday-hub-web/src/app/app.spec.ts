@@ -14,4 +14,14 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
+  it('renders the HolidayHub Material toolbar in Portuguese', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+
+    const toolbar = fixture.nativeElement.querySelector('mat-toolbar');
+    expect(toolbar).not.toBeNull();
+    expect(toolbar.textContent).toContain('HolidayHub');
+    expect(toolbar.textContent).toContain('Gestão de feriados');
+  });
+
 });

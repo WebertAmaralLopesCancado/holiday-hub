@@ -6,6 +6,7 @@ import { HolidayEditDialogComponent } from './holiday-edit-dialog.component';
 
 describe('HolidayEditDialogComponent', () => {
   let component: HolidayEditDialogComponent;
+  let fixture: ReturnType<typeof TestBed.createComponent<HolidayEditDialogComponent>>;
   let api: { update: ReturnType<typeof vi.fn> };
   let dialogRef: { close: ReturnType<typeof vi.fn> };
 
@@ -22,7 +23,16 @@ describe('HolidayEditDialogComponent', () => {
       ],
     }).compileComponents();
 
-    component = TestBed.createComponent(HolidayEditDialogComponent).componentInstance;
+    fixture = TestBed.createComponent(HolidayEditDialogComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('renders an accessible Material edit form with Portuguese actions', () => {
+    expect(fixture.nativeElement.querySelector('[mat-dialog-title]').textContent).toContain('Editar feriado');
+    expect(fixture.nativeElement.querySelector('textarea[formcontrolname="description"]')).not.toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('Cancelar');
+    expect(fixture.nativeElement.textContent).toContain('Salvar alterações');
   });
 
   it('initializes editable fields and presents the civil date as dd/MM/yyyy', () => {

@@ -19,6 +19,15 @@ html {
   );
 }
 
+:root {
+  --app-primary: #2356a8; --app-primary-soft: #e7effd; --app-surface: #ffffff; --app-background: #f4f6fa;
+  --app-table-header: #f8f9fc; --app-row-hover: #f3f6fb; --app-border: #dfe4ec;
+  --app-text-strong: #172033; --app-text-muted: #5f6b7c; --app-danger: #b42318; --app-danger-soft: #fef0ed;
+  --app-max-width: 1180px; --app-radius: 18px; --app-shadow-sm: 0 8px 24px rgba(23, 32, 51, .06);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
 body {
   // Default the application to a light color theme. This can be changed to
   // `dark` to enable the dark color theme, or to `light dark` to defer to the
@@ -28,12 +37,14 @@ body {
   // Set a default background, font and text colors for the application using
   // Angular Material's system-level CSS variables. Learn more about these
   // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
+  background-color: var(--app-background);
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
 
   // Reset the user agent margin.
   margin: 0;
-  height: 100%;
+  min-height: 100%;
 }
-/* You can add global styles to this file, and also import other style files */
+
+button, input, textarea { font: inherit; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--app-primary) 55%, transparent); outline-offset: 2px; }
