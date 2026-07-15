@@ -15,7 +15,7 @@
 - Codex implementa a TASK entregue.
 - Gemini Antigravity realiza validação independente (testes complementares/Harness) após a implementação.
 - Uma TASK somente poderá ser considerada VERIFIED após validação aplicável (Gemini e/ou Harness); DONE significa apenas que a implementação e os testes da própria TASK passam.
-- TASK-001, TASK-002 e TASK-003 estão VERIFIED; TASK-004, TASK-009 e TASK-012 estão DONE.
+- TASK-001, TASK-002, TASK-003, TASK-004, TASK-009 e TASK-012 estão VERIFIED; TASK-005 está DONE.
 
 ## Task Index
 
@@ -25,7 +25,7 @@
 | 2 | TASK-002 | Domain: Holiday entity and invariants | SDD-001 | FR-001, DATA-001, NFR-002 | TASK-001 | VERIFIED |
 | 3 | TASK-003 | Application: ports and query/result DTOs | SDD-001 | FR-001, FR-002, FR-003, FR-004, FR-005, DATA-002, NFR-007 | TASK-001, TASK-002 | VERIFIED |
 | 4 | TASK-004 | Application: HolidayService.CreateAsync | SDD-001 | FR-001 | TASK-003 | VERIFIED |
-| 5 | TASK-005 | Application: HolidayService GetByIdAsync/GetPagedAsync | SDD-001 | FR-002, UI-002, UI-005, UI-006 | TASK-004 | READY |
+| 5 | TASK-005 | Application: HolidayService GetByIdAsync/GetPagedAsync | SDD-001 | FR-002, UI-002, UI-005, UI-006 | TASK-004 | DONE |
 | 6 | TASK-006 | Application: HolidayService.UpdateAsync | SDD-001 | FR-003 | TASK-005 | BLOCKED |
 | 7 | TASK-007 | Application: HolidayService.DeleteAsync | SDD-001 | FR-004 | TASK-006 | BLOCKED |
 | 8 | TASK-008 | Application: HolidaySynchronizationService.SynchronizeAsync | SDD-001 | FR-005, DATA-002, NFR-007 | TASK-007 | BLOCKED |

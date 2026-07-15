@@ -1,11 +1,18 @@
 using HolidayHub.Application.Abstractions;
 using HolidayHub.Application.Exceptions;
+using HolidayHub.Application.Queries;
 using HolidayHub.Domain;
 
 namespace HolidayHub.Application.Services;
 
 public sealed class HolidayService(IHolidayRepository repository) : IHolidayService
 {
+    public Task<Holiday?> GetByIdAsync(int id, CancellationToken ct) =>
+        repository.GetByIdAsync(id, ct);
+
+    public Task<PagedResult<Holiday>> GetPagedAsync(HolidayQuery query, CancellationToken ct) =>
+        repository.GetPagedAsync(query, ct);
+
     public async Task<Holiday> CreateAsync(
         string name,
         DateOnly date,
