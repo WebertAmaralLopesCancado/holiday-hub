@@ -1,5 +1,6 @@
 using HolidayHub.Application.Abstractions;
 using HolidayHub.Application.Services;
+using HolidayHub.Api.Endpoints;
 using HolidayHub.Infrastructure.Persistence;
 using HolidayHub.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -22,6 +23,7 @@ await using (var scope = app.Services.CreateAsyncScope())
 }
 
 app.MapGet("/", () => Results.Ok(new { status = "HolidayHub API" }));
+app.MapHolidayCreation();
 
 app.Run();
 
