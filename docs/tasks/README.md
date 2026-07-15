@@ -21,8 +21,8 @@
 
 | Order | Task | Title | SDD | Requirements | Depends On | Initial Status |
 |-------|------|-------|-----|--------------|------------|-----------------|
-| 1 | TASK-001 | Bootstrap solution and project references | SDD-001 (ADR-001) | NFR-002 | None | DONE |
-| 2 | TASK-002 | Domain: Holiday entity and invariants | SDD-001 | FR-001, DATA-001, NFR-002 | TASK-001 | BLOCKED |
+| 1 | TASK-001 | Bootstrap solution and project references | SDD-001 (ADR-001) | NFR-002 | None | VERIFIED |
+| 2 | TASK-002 | Domain: Holiday entity and invariants | SDD-001 | FR-001, DATA-001, NFR-002 | TASK-001 | READY |
 | 3 | TASK-003 | Application: ports and query/result DTOs | SDD-001 | FR-001, FR-002, FR-003, FR-004, FR-005, DATA-002, NFR-007 | TASK-001, TASK-002 | BLOCKED |
 | 4 | TASK-004 | Application: HolidayService.CreateAsync | SDD-001 | FR-001 | TASK-003 | BLOCKED |
 | 5 | TASK-005 | Application: HolidayService GetByIdAsync/GetPagedAsync | SDD-001 | FR-002, UI-002, UI-005, UI-006 | TASK-004 | BLOCKED |

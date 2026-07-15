@@ -2,7 +2,7 @@
 
 ## Status
 
-BLOCKED
+READY
 
 ## Objective
 
