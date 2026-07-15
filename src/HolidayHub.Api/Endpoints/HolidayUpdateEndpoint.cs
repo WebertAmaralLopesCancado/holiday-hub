@@ -8,7 +8,11 @@ public static class HolidayUpdateEndpoint
 {
     public static IEndpointRouteBuilder MapHolidayUpdate(this IEndpointRouteBuilder endpoints)
     {
-        endpoints.MapPut("/api/holidays/{id:int}", UpdateAsync);
+        endpoints.MapPut("/api/holidays/{id:int}", UpdateAsync)
+            .Accepts<UpdateHolidayRequest>("application/json")
+            .Produces<HolidayResponse>()
+            .Produces(StatusCodes.Status400BadRequest)
+            .Produces(StatusCodes.Status404NotFound);
         return endpoints;
     }
 

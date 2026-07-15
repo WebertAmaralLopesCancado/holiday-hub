@@ -13,7 +13,9 @@ public static class HolidayListEndpoint
 
     public static IEndpointRouteBuilder MapHolidayList(this IEndpointRouteBuilder endpoints)
     {
-        endpoints.MapGet("/api/holidays", GetPagedAsync);
+        endpoints.MapGet("/api/holidays", GetPagedAsync)
+            .Produces<PagedHolidayResponse>()
+            .Produces(StatusCodes.Status400BadRequest);
         return endpoints;
     }
 

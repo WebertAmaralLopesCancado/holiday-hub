@@ -9,7 +9,11 @@ public static class HolidayCreationEndpoint
 {
     public static IEndpointRouteBuilder MapHolidayCreation(this IEndpointRouteBuilder endpoints)
     {
-        endpoints.MapPost("/api/holidays", CreateAsync);
+        endpoints.MapPost("/api/holidays", CreateAsync)
+            .Accepts<CreateHolidayRequest>("application/json")
+            .Produces<HolidayResponse>(StatusCodes.Status201Created)
+            .Produces(StatusCodes.Status400BadRequest)
+            .Produces(StatusCodes.Status409Conflict);
         return endpoints;
     }
 

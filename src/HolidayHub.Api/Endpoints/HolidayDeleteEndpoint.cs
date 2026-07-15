@@ -7,7 +7,9 @@ public static class HolidayDeleteEndpoint
 {
     public static IEndpointRouteBuilder MapHolidayDelete(this IEndpointRouteBuilder endpoints)
     {
-        endpoints.MapDelete("/api/holidays/{id:int}", DeleteAsync);
+        endpoints.MapDelete("/api/holidays/{id:int}", DeleteAsync)
+            .Produces(StatusCodes.Status204NoContent)
+            .Produces(StatusCodes.Status404NotFound);
         return endpoints;
     }
 

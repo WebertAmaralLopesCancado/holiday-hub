@@ -13,8 +13,16 @@ var connectionString = builder.Configuration.GetConnectionString("HolidayHubData
 builder.Services.AddDbContext<HolidayHubDbContext>(options => options.UseSqlite(connectionString));
 builder.Services.AddScoped<IHolidayRepository, HolidayRepository>();
 builder.Services.AddScoped<IHolidayService, HolidayService>();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
 
 await using (var scope = app.Services.CreateAsyncScope())
 {

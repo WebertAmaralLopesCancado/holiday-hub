@@ -7,7 +7,9 @@ public static class HolidayGetByIdEndpoint
 {
     public static IEndpointRouteBuilder MapHolidayGetById(this IEndpointRouteBuilder endpoints)
     {
-        endpoints.MapGet("/api/holidays/{id:int}", GetByIdAsync);
+        endpoints.MapGet("/api/holidays/{id:int}", GetByIdAsync)
+            .Produces<HolidayResponse>()
+            .Produces(StatusCodes.Status404NotFound);
         return endpoints;
     }
 
