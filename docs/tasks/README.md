@@ -15,7 +15,7 @@
 - Codex implementa a TASK entregue.
 - Gemini Antigravity realiza validação independente (testes complementares/Harness) após a implementação.
 - Uma TASK somente poderá ser considerada VERIFIED após validação aplicável (Gemini e/ou Harness); DONE significa apenas que a implementação e os testes da própria TASK passam.
-- TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-006, TASK-007, TASK-008, TASK-009, TASK-010, TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016, TASK-017, TASK-018, TASK-019, TASK-020, TASK-021, TASK-022, TASK-023, TASK-024 e TASK-025 estão VERIFIED; TASK-026, TASK-027, TASK-028, TASK-029, TASK-030, TASK-031, TASK-032, TASK-033 e TASK-034 estão DONE.
+- TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-006, TASK-007, TASK-008, TASK-009, TASK-010, TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016, TASK-017, TASK-018, TASK-019, TASK-020, TASK-021, TASK-022, TASK-023, TASK-024, TASK-025, TASK-026, TASK-027, TASK-028, TASK-029, TASK-030, TASK-031 e TASK-032 estão VERIFIED; TASK-033 e TASK-034 estão DONE.
 
 ## Deferred Wave Verification Mode
 
@@ -55,13 +55,13 @@
 | 23 | TASK-023 | Observability: global exception handling and Problem Details | SDD-007 | OPT-001, NFR-003 | TASK-021 | VERIFIED |
 | 24 | TASK-024 | Observability: health check endpoint | SDD-007 | NFR-003 | TASK-023 | VERIFIED |
 | 25 | TASK-025 | Observability: Worker structured logging scenarios | SDD-007 | OPT-001 | TASK-015, TASK-014 | VERIFIED |
-| 26 | TASK-026 | Frontend: Angular workspace bootstrap | SDD-005 | UI-001 | TASK-001 | DONE |
-| 27 | TASK-027 | Frontend: HolidayApiService | SDD-005 | UI-001, INT-003 | TASK-026, TASK-024 | DONE |
-| 28 | TASK-028 | Frontend: Holiday grid and pagination | SDD-005 | UI-002 | TASK-027, TASK-019 | DONE |
-| 29 | TASK-029 | Frontend: name and date filters | SDD-005 | UI-005, UI-006 | TASK-028 | DONE |
-| 30 | TASK-030 | Frontend: loading, empty and error states | SDD-005 | NFR-005 | TASK-028 | DONE |
-| 31 | TASK-031 | Frontend: edit dialog | SDD-005 | UI-003 | TASK-027, TASK-020 | DONE |
-| 32 | TASK-032 | Frontend: delete confirmation flow | SDD-005 | UI-004 | TASK-028, TASK-021 | DONE |
+| 26 | TASK-026 | Frontend: Angular workspace bootstrap | SDD-005 | UI-001 | TASK-001 | VERIFIED |
+| 27 | TASK-027 | Frontend: HolidayApiService | SDD-005 | UI-001, INT-003 | TASK-026, TASK-024 | VERIFIED |
+| 28 | TASK-028 | Frontend: Holiday grid and pagination | SDD-005 | UI-002 | TASK-027, TASK-019 | VERIFIED |
+| 29 | TASK-029 | Frontend: name and date filters | SDD-005 | UI-005, UI-006 | TASK-028 | VERIFIED |
+| 30 | TASK-030 | Frontend: loading, empty and error states | SDD-005 | NFR-005 | TASK-028 | VERIFIED |
+| 31 | TASK-031 | Frontend: edit dialog | SDD-005 | UI-003 | TASK-027, TASK-020 | VERIFIED |
+| 32 | TASK-032 | Frontend: delete confirmation flow | SDD-005 | UI-004 | TASK-028, TASK-021 | VERIFIED |
 | 33 | TASK-033 | Harness: consolidated execution of HC-001 to HC-019 | SDD-006 | OPT-002, NFR-001, NFR-005 | TASK-022, TASK-025, TASK-029, TASK-030, TASK-031, TASK-032 | DONE |
 | 34 | TASK-034 | Documentation: final README | — (DEL-004, delivery logistics) | DEL-004 | TASK-033 | DONE |
 

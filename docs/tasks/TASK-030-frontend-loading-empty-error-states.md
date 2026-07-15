@@ -2,7 +2,7 @@
 
 ## Status
 
-DONE
+VERIFIED
 
 ## Objective
 
