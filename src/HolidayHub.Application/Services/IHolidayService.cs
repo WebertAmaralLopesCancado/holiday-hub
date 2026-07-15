@@ -16,4 +16,13 @@ public interface IHolidayService
         string? legislation,
         string? type,
         CancellationToken ct);
+
+    Task<Holiday> UpdateAsync(
+        int id,
+        string name,
+        DateOnly date,
+        string? description,
+        string? legislation,
+        string? type,
+        CancellationToken ct);
 }

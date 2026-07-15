@@ -33,4 +33,22 @@ public sealed class HolidayService(IHolidayRepository repository) : IHolidayServ
 
         return holiday;
     }
+
+    public async Task<Holiday> UpdateAsync(
+        int id,
+        string name,
+        DateOnly date,
+        string? description,
+        string? legislation,
+        string? type,
+        CancellationToken ct)
+    {
+        var holiday = await repository.GetByIdAsync(id, ct)
+            ?? throw new HolidayNotFoundException(id);
+
+        holiday.UpdateManually(name, date, description, legislation, type);
+        await repository.UpdateAsync(holiday, ct);
+
+        return holiday;
+    }
 }

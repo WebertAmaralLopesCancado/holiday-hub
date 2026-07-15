@@ -48,6 +48,17 @@ public sealed class Holiday
         Type = type;
     }
 
+    public void UpdateManually(
+        string name,
+        DateOnly date,
+        string? description = null,
+        string? legislation = null,
+        string? type = null)
+    {
+        Update(name, date, description, legislation, type);
+        IsManuallyModified = true;
+    }
+
     private static void Validate(string name, DateOnly date)
     {
         if (string.IsNullOrWhiteSpace(name))
