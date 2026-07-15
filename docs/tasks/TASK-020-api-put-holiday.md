@@ -2,7 +2,7 @@
 
 ## Status
 
-BLOCKED
+DONE
 
 ## Objective
 
@@ -93,12 +93,12 @@ dotnet build
 
 ## Acceptance Checklist
 
-- [ ] TS-001 implementado e verde
-- [ ] TS-002 implementado e verde
-- [ ] TS-003 implementado e verde
-- [ ] build executado com sucesso
-- [ ] regressão dos testes existentes executada
-- [ ] nenhum requisito fora do escopo implementado
+- [x] TS-001 implementado e verde
+- [x] TS-002 implementado e verde
+- [x] TS-003 implementado e verde
+- [x] build executado com sucesso
+- [x] regressão dos testes existentes executada
+- [x] nenhum requisito fora do escopo implementado
 
 ## Harness Impact
 
