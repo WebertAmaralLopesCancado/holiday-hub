@@ -15,7 +15,7 @@
 - Codex implementa a TASK entregue.
 - Gemini Antigravity realiza validação independente (testes complementares/Harness) após a implementação.
 - Uma TASK somente poderá ser considerada VERIFIED após validação aplicável (Gemini e/ou Harness); DONE significa apenas que a implementação e os testes da própria TASK passam.
-- TASK-001, TASK-002, TASK-003, TASK-004, TASK-009 e TASK-012 estão VERIFIED; TASK-005, TASK-006, TASK-007, TASK-010, TASK-011, TASK-013 e TASK-014 estão DONE.
+- TASK-001, TASK-002, TASK-003, TASK-004, TASK-009 e TASK-012 estão VERIFIED; TASK-005, TASK-006, TASK-007, TASK-008, TASK-010, TASK-011, TASK-013 e TASK-014 estão DONE.
 
 ## Deferred Wave Verification Mode
 
@@ -37,7 +37,7 @@
 | 5 | TASK-005 | Application: HolidayService GetByIdAsync/GetPagedAsync | SDD-001 | FR-002, UI-002, UI-005, UI-006 | TASK-004 | DONE |
 | 6 | TASK-006 | Application: HolidayService.UpdateAsync | SDD-001 | FR-003 | TASK-005 | DONE |
 | 7 | TASK-007 | Application: HolidayService.DeleteAsync | SDD-001 | FR-004 | TASK-006 | DONE |
-| 8 | TASK-008 | Application: HolidaySynchronizationService.SynchronizeAsync | SDD-001 | FR-005, DATA-002, NFR-007 | TASK-007 | BLOCKED |
+| 8 | TASK-008 | Application: HolidaySynchronizationService.SynchronizeAsync | SDD-001 | FR-005, DATA-002, NFR-007 | TASK-007 | DONE |
 | 9 | TASK-009 | Infrastructure: DbContext, EF mapping and initial migration | SDD-002 | DATA-001, NFR-004, DEL-002 | TASK-003 | VERIFIED |
 | 10 | TASK-010 | Infrastructure: HolidayRepository implementation | SDD-002 | DATA-001, DATA-002, NFR-004 | TASK-009 | DONE |
 | 11 | TASK-011 | Infrastructure: transactional synchronization batch | SDD-002 | DATA-002, NFR-004 | TASK-010 | DONE |
