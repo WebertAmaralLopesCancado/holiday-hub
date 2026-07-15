@@ -9,6 +9,8 @@ public sealed class HolidayHubWebApplicationFactory : WebApplicationFactory<Prog
         Path.GetTempPath(),
         $"holidayhub-api-tests-{Guid.NewGuid():N}.db");
 
+    public string DatabasePath => _databasePath;
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseSetting(
@@ -22,7 +24,14 @@ public sealed class HolidayHubWebApplicationFactory : WebApplicationFactory<Prog
 
         if (disposing)
         {
-            File.Delete(_databasePath);
+            if (Directory.Exists(_databasePath))
+            {
+                Directory.Delete(_databasePath);
+            }
+            else
+            {
+                File.Delete(_databasePath);
+            }
         }
     }
 }

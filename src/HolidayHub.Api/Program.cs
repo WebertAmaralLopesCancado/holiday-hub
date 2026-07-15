@@ -4,7 +4,9 @@ using HolidayHub.Api.Endpoints;
 using HolidayHub.Api.ErrorHandling;
 using HolidayHub.Infrastructure.Persistence;
 using HolidayHub.Infrastructure.Repositories;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +22,8 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddHealthChecks()
+    .AddDbContextCheck<HolidayHubDbContext>();
 
 var app = builder.Build();
 
@@ -43,6 +47,17 @@ app.MapHolidayGetById();
 app.MapHolidayList();
 app.MapHolidayUpdate();
 app.MapHolidayDelete();
+app.MapHealthChecks("/health", new HealthCheckOptions
+{
+    ResponseWriter = async (context, report) =>
+    {
+        context.Response.ContentType = "application/json";
+        await JsonSerializer.SerializeAsync(
+            context.Response.Body,
+            new { status = report.Status.ToString() },
+            cancellationToken: context.RequestAborted);
+    }
+});
 
 app.Run();
 
