@@ -2,7 +2,7 @@
 
 ## Status
 
-READY
+DONE
 
 ## Objective
 
@@ -108,13 +108,13 @@ dotnet test
 
 ## Acceptance Checklist
 
-- [ ] TS-001 implementado e verde
-- [ ] TS-002 implementado e verde
-- [ ] TS-003 implementado e verde
-- [ ] build executado com sucesso
-- [ ] regressão dos testes existentes executada (não aplicável — primeira TASK)
-- [ ] nenhum requisito fora do escopo implementado
-- [ ] nenhum artefato Angular/npm/TypeScript foi criado por esta TASK
+- [x] TS-001 implementado e verde
+- [x] TS-002 implementado e verde
+- [x] TS-003 implementado e verde
+- [x] build executado com sucesso
+- [x] regressão dos testes existentes executada (não aplicável — primeira TASK)
+- [x] nenhum requisito fora do escopo implementado
+- [x] nenhum artefato Angular/npm/TypeScript foi criado por esta TASK
 
 ## Harness Impact
 

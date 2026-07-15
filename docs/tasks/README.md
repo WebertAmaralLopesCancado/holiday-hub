@@ -15,13 +15,13 @@
 - Codex implementa a TASK entregue.
 - Gemini Antigravity realiza validação independente (testes complementares/Harness) após a implementação.
 - Uma TASK somente poderá ser considerada VERIFIED após validação aplicável (Gemini e/ou Harness); DONE significa apenas que a implementação e os testes da própria TASK passam.
-- Nenhuma TASK deste índice está DONE ou VERIFIED nesta etapa — o código ainda não existe.
+- TASK-001 está DONE; nenhuma TASK está VERIFIED nesta etapa.
 
 ## Task Index
 
 | Order | Task | Title | SDD | Requirements | Depends On | Initial Status |
 |-------|------|-------|-----|--------------|------------|-----------------|
-| 1 | TASK-001 | Bootstrap solution and project references | SDD-001 (ADR-001) | NFR-002 | None | READY |
+| 1 | TASK-001 | Bootstrap solution and project references | SDD-001 (ADR-001) | NFR-002 | None | DONE |
 | 2 | TASK-002 | Domain: Holiday entity and invariants | SDD-001 | FR-001, DATA-001, NFR-002 | TASK-001 | BLOCKED |
 | 3 | TASK-003 | Application: ports and query/result DTOs | SDD-001 | FR-001, FR-002, FR-003, FR-004, FR-005, DATA-002, NFR-007 | TASK-001, TASK-002 | BLOCKED |
 | 4 | TASK-004 | Application: HolidayService.CreateAsync | SDD-001 | FR-001 | TASK-003 | BLOCKED |
