@@ -9,6 +9,14 @@
   <input aria-label="Filtrar por data" type="date" [value]="dateFilter()" (change)="dateChanged($any($event.target).value)" />
 </label>
 
+@if (loading()) {
+  <p role="progressbar">Carregando feriados...</p>
+} @else if (error()) {
+  <p role="alert">{{ error() }}</p>
+} @else if (items().length === 0) {
+  <p data-state="empty">Nenhum feriado encontrado.</p>
+}
+
 <table mat-table [dataSource]="items()">
   <ng-container matColumnDef="date">
     <th mat-header-cell *matHeaderCellDef>Data</th>

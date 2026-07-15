@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { MatDialog } from '@angular/material/dialog';
-import { of } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 import { HolidayApiService, PagedHolidayResponse } from './holiday-api.service';
 import { HolidayListComponent } from './holiday-list.component';
 
@@ -87,6 +87,45 @@ describe('HolidayListComponent grid and pagination', () => {
       name: 'Natal',
       date: '2026-12-25',
     });
+  });
+
+  it('shows loading while a list request is pending and hides it on success', () => {
+    const pending = new Subject<PagedHolidayResponse>();
+    api.getPaged.mockReturnValue(pending);
+
+    fixture.componentInstance.pageChanged({ pageIndex: 1, pageSize: 5, length: 12 });
+    fixture.detectChanges();
+    expect(fixture.debugElement.query(By.css('[role="progressbar"]'))).not.toBeNull();
+
+    pending.next({ ...firstPage, page: 2 });
+    pending.complete();
+    fixture.detectChanges();
+    expect(fixture.debugElement.query(By.css('[role="progressbar"]'))).toBeNull();
+  });
+
+  it('shows an explicit empty state when the successful page has no items', () => {
+    api.getPaged.mockReturnValue(of({ items: [], totalCount: 0, page: 1, pageSize: 5 }));
+
+    fixture.componentInstance.pageChanged({ pageIndex: 0, pageSize: 5, length: 0 });
+    fixture.detectChanges();
+
+    expect(fixture.debugElement.query(By.css('[data-state="empty"]')).nativeElement.textContent).toContain(
+      'Nenhum feriado encontrado',
+    );
+  });
+
+  it('shows an error, ends loading and preserves previously loaded items', () => {
+    api.getPaged.mockReturnValue(throwError(() => new Error('technical detail')));
+
+    fixture.componentInstance.pageChanged({ pageIndex: 1, pageSize: 5, length: 12 });
+    fixture.detectChanges();
+
+    expect(fixture.debugElement.query(By.css('[role="alert"]')).nativeElement.textContent).toContain(
+      'Não foi possível carregar os feriados',
+    );
+    expect(fixture.debugElement.query(By.css('[role="progressbar"]'))).toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('Natal 1');
+    expect(fixture.nativeElement.textContent).not.toContain('technical detail');
   });
 });
 

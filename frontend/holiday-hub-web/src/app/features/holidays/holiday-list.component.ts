@@ -22,6 +22,8 @@ export class HolidayListComponent implements OnInit {
   readonly pageIndex = signal(0);
   readonly nameFilter = signal('');
   readonly dateFilter = signal('');
+  readonly loading = signal(false);
+  readonly error = signal<string | null>(null);
 
   ngOnInit(): void {
     this.loadPage(0);
@@ -58,6 +60,8 @@ export class HolidayListComponent implements OnInit {
   }
 
   private loadPage(pageIndex: number): void {
+    this.loading.set(true);
+    this.error.set(null);
     const name = this.nameFilter();
     const date = this.dateFilter();
     this.holidayApi
@@ -67,10 +71,17 @@ export class HolidayListComponent implements OnInit {
         ...(name ? { name } : {}),
         ...(date ? { date } : {}),
       })
-      .subscribe((result) => {
-        this.items.set(result.items);
-        this.totalCount.set(result.totalCount);
-        this.pageIndex.set(pageIndex);
+      .subscribe({
+        next: (result) => {
+          this.items.set(result.items);
+          this.totalCount.set(result.totalCount);
+          this.pageIndex.set(pageIndex);
+          this.loading.set(false);
+        },
+        error: () => {
+          this.error.set('Não foi possível carregar os feriados.');
+          this.loading.set(false);
+        },
       });
   }
 }
