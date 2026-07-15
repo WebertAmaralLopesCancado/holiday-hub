@@ -27,6 +27,7 @@ app.MapHolidayCreation();
 app.MapHolidayGetById();
 app.MapHolidayList();
 app.MapHolidayUpdate();
+app.MapHolidayDelete();
 
 app.Run();
 
