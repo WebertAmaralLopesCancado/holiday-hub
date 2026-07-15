@@ -24,6 +24,7 @@ await using (var scope = app.Services.CreateAsyncScope())
 
 app.MapGet("/", () => Results.Ok(new { status = "HolidayHub API" }));
 app.MapHolidayCreation();
+app.MapHolidayGetById();
 
 app.Run();
 
