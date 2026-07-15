@@ -7,11 +7,11 @@ import { HolidayListComponent } from './holiday-list.component';
 
 describe('HolidayListComponent grid and pagination', () => {
   let fixture: ComponentFixture<HolidayListComponent>;
-  let api: { getPaged: ReturnType<typeof vi.fn> };
+  let api: { getPaged: ReturnType<typeof vi.fn>; delete: ReturnType<typeof vi.fn> };
   let dialog: { open: ReturnType<typeof vi.fn> };
 
   beforeEach(async () => {
-    api = { getPaged: vi.fn().mockReturnValue(of(firstPage)) };
+    api = { getPaged: vi.fn().mockReturnValue(of(firstPage)), delete: vi.fn() };
     dialog = { open: vi.fn().mockReturnValue({ afterClosed: () => of(undefined) }) };
 
     await TestBed.configureTestingModule({
@@ -126,6 +126,27 @@ describe('HolidayListComponent grid and pagination', () => {
     expect(fixture.debugElement.query(By.css('[role="progressbar"]'))).toBeNull();
     expect(fixture.nativeElement.textContent).toContain('Natal 1');
     expect(fixture.nativeElement.textContent).not.toContain('technical detail');
+  });
+
+  it('does not delete or mutate the grid when confirmation is cancelled', () => {
+    dialog.open.mockReturnValue({ afterClosed: () => of(false) });
+
+    fixture.debugElement.query(By.css('[aria-label="Excluir Natal 1"]')).nativeElement.click();
+    fixture.detectChanges();
+
+    expect(api.delete).not.toHaveBeenCalled();
+    expect(fixture.nativeElement.textContent).toContain('Natal 1');
+  });
+
+  it('deletes the selected holiday after confirmation and removes its row on success', () => {
+    dialog.open.mockReturnValue({ afterClosed: () => of(true) });
+    api.delete.mockReturnValue(of(undefined));
+
+    fixture.debugElement.query(By.css('[aria-label="Excluir Natal 1"]')).nativeElement.click();
+    fixture.detectChanges();
+
+    expect(api.delete).toHaveBeenCalledWith(1);
+    expect(fixture.nativeElement.textContent).not.toContain('Natal 1');
   });
 });
 

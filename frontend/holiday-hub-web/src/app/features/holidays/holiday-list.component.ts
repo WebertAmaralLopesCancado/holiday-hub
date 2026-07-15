@@ -5,6 +5,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatTableModule } from '@angular/material/table';
 import { Holiday, HolidayApiService } from './holiday-api.service';
 import { HolidayEditDialogComponent } from './holiday-edit-dialog.component';
+import { ConfirmDialogComponent } from '../../shared/confirm-dialog.component';
 
 @Component({
   selector: 'app-holiday-list',
@@ -51,6 +52,25 @@ export class HolidayListComponent implements OnInit {
         if (updated) {
           this.items.update((items) => items.map((item) => (item.id === updated.id ? updated : item)));
         }
+      });
+  }
+
+  deleteHoliday(holiday: Holiday): void {
+    this.dialog
+      .open(ConfirmDialogComponent, { data: { holidayName: holiday.name } })
+      .afterClosed()
+      .subscribe((confirmed) => {
+        if (!confirmed) {
+          return;
+        }
+
+        this.holidayApi.delete(holiday.id).subscribe({
+          next: () => {
+            this.items.update((items) => items.filter((item) => item.id !== holiday.id));
+            this.totalCount.update((count) => Math.max(0, count - 1));
+          },
+          error: () => this.error.set('Não foi possível excluir o feriado.'),
+        });
       });
   }
 

@@ -39,6 +39,14 @@
       <button mat-button type="button" [attr.aria-label]="'Editar ' + holiday.name" (click)="edit(holiday)">
         Editar
       </button>
+      <button
+        mat-button
+        type="button"
+        [attr.aria-label]="'Excluir ' + holiday.name"
+        (click)="deleteHoliday(holiday)"
+      >
+        Excluir
+      </button>
     </td>
   </ng-container>
 
