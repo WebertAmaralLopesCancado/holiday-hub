@@ -15,7 +15,7 @@
 - Codex implementa a TASK entregue.
 - Gemini Antigravity realiza validação independente (testes complementares/Harness) após a implementação.
 - Uma TASK somente poderá ser considerada VERIFIED após validação aplicável (Gemini e/ou Harness); DONE significa apenas que a implementação e os testes da própria TASK passam.
-- TASK-001, TASK-002, TASK-003, TASK-004, TASK-009 e TASK-012 estão VERIFIED; TASK-005, TASK-006, TASK-007, TASK-008, TASK-010, TASK-011, TASK-013, TASK-014, TASK-015, TASK-016, TASK-017, TASK-018, TASK-025 e TASK-026 estão DONE.
+- TASK-001, TASK-002, TASK-003, TASK-004, TASK-009 e TASK-012 estão VERIFIED; TASK-005, TASK-006, TASK-007, TASK-008, TASK-010, TASK-011, TASK-013, TASK-014, TASK-015, TASK-016, TASK-017, TASK-018, TASK-019, TASK-025 e TASK-026 estão DONE.
 
 ## Deferred Wave Verification Mode
 
@@ -48,7 +48,7 @@
 | 16 | TASK-016 | API: bootstrap, DI wiring and startup migration | SDD-004 | NFR-006, DEL-002 | TASK-007, TASK-011 | DONE |
 | 17 | TASK-017 | API: POST /api/holidays | SDD-004 | FR-001 | TASK-016 | DONE |
 | 18 | TASK-018 | API: GET /api/holidays/{id} | SDD-004 | FR-002 | TASK-017 | DONE |
-| 19 | TASK-019 | API: GET /api/holidays (pagination and filters) | SDD-004 | FR-002, UI-002, UI-005, UI-006, NFR-006 | TASK-018 | BLOCKED |
+| 19 | TASK-019 | API: GET /api/holidays (pagination and filters) | SDD-004 | FR-002, UI-002, UI-005, UI-006, NFR-006 | TASK-018 | DONE |
 | 20 | TASK-020 | API: PUT /api/holidays/{id} | SDD-004 | FR-003 | TASK-019 | BLOCKED |
 | 21 | TASK-021 | API: DELETE /api/holidays/{id} | SDD-004 | FR-004 | TASK-020 | BLOCKED |
 | 22 | TASK-022 | API: OpenAPI/Swagger documentation | SDD-004 | OPT-003 | TASK-021 | BLOCKED |
