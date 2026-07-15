@@ -15,7 +15,7 @@
 - Codex implementa a TASK entregue.
 - Gemini Antigravity realiza validação independente (testes complementares/Harness) após a implementação.
 - Uma TASK somente poderá ser considerada VERIFIED após validação aplicável (Gemini e/ou Harness); DONE significa apenas que a implementação e os testes da própria TASK passam.
-- TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-006, TASK-007, TASK-008, TASK-009, TASK-010, TASK-011, TASK-012, TASK-013, TASK-014 e TASK-015 estão VERIFIED; TASK-016, TASK-017, TASK-018, TASK-019, TASK-020, TASK-021, TASK-022, TASK-023, TASK-024, TASK-025, TASK-026, TASK-027, TASK-028, TASK-029, TASK-030, TASK-031, TASK-032, TASK-033 e TASK-034 estão DONE.
+- TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-006, TASK-007, TASK-008, TASK-009, TASK-010, TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016, TASK-017, TASK-018, TASK-019, TASK-020, TASK-021, TASK-022, TASK-023, TASK-024 e TASK-025 estão VERIFIED; TASK-026, TASK-027, TASK-028, TASK-029, TASK-030, TASK-031, TASK-032, TASK-033 e TASK-034 estão DONE.
 
 ## Deferred Wave Verification Mode
 
@@ -45,16 +45,16 @@
 | 13 | TASK-013 | Infrastructure: external holiday date resolution mapping | SDD-003 | FR-005, INT-001, INT-002, DATA-002 | TASK-012 | VERIFIED |
 | 14 | TASK-014 | Infrastructure: external API HTTP resilience | SDD-003 | INT-001, INT-002, OPT-001 | TASK-013 | VERIFIED |
 | 15 | TASK-015 | Worker: BackgroundService orchestration | SDD-003 | FR-005, INT-002, DATA-002 | TASK-008, TASK-011, TASK-014 | VERIFIED |
-| 16 | TASK-016 | API: bootstrap, DI wiring and startup migration | SDD-004 | NFR-006, DEL-002 | TASK-007, TASK-011 | DONE |
-| 17 | TASK-017 | API: POST /api/holidays | SDD-004 | FR-001 | TASK-016 | DONE |
-| 18 | TASK-018 | API: GET /api/holidays/{id} | SDD-004 | FR-002 | TASK-017 | DONE |
-| 19 | TASK-019 | API: GET /api/holidays (pagination and filters) | SDD-004 | FR-002, UI-002, UI-005, UI-006, NFR-006 | TASK-018 | DONE |
-| 20 | TASK-020 | API: PUT /api/holidays/{id} | SDD-004 | FR-003 | TASK-019 | DONE |
-| 21 | TASK-021 | API: DELETE /api/holidays/{id} | SDD-004 | FR-004 | TASK-020 | DONE |
-| 22 | TASK-022 | API: OpenAPI/Swagger documentation | SDD-004 | OPT-003 | TASK-021 | DONE |
-| 23 | TASK-023 | Observability: global exception handling and Problem Details | SDD-007 | OPT-001, NFR-003 | TASK-021 | DONE |
-| 24 | TASK-024 | Observability: health check endpoint | SDD-007 | NFR-003 | TASK-023 | DONE |
-| 25 | TASK-025 | Observability: Worker structured logging scenarios | SDD-007 | OPT-001 | TASK-015, TASK-014 | DONE |
+| 16 | TASK-016 | API: bootstrap, DI wiring and startup migration | SDD-004 | NFR-006, DEL-002 | TASK-007, TASK-011 | VERIFIED |
+| 17 | TASK-017 | API: POST /api/holidays | SDD-004 | FR-001 | TASK-016 | VERIFIED |
+| 18 | TASK-018 | API: GET /api/holidays/{id} | SDD-004 | FR-002 | TASK-017 | VERIFIED |
+| 19 | TASK-019 | API: GET /api/holidays (pagination and filters) | SDD-004 | FR-002, UI-002, UI-005, UI-006, NFR-006 | TASK-018 | VERIFIED |
+| 20 | TASK-020 | API: PUT /api/holidays/{id} | SDD-004 | FR-003 | TASK-019 | VERIFIED |
+| 21 | TASK-021 | API: DELETE /api/holidays/{id} | SDD-004 | FR-004 | TASK-020 | VERIFIED |
+| 22 | TASK-022 | API: OpenAPI/Swagger documentation | SDD-004 | OPT-003 | TASK-021 | VERIFIED |
+| 23 | TASK-023 | Observability: global exception handling and Problem Details | SDD-007 | OPT-001, NFR-003 | TASK-021 | VERIFIED |
+| 24 | TASK-024 | Observability: health check endpoint | SDD-007 | NFR-003 | TASK-023 | VERIFIED |
+| 25 | TASK-025 | Observability: Worker structured logging scenarios | SDD-007 | OPT-001 | TASK-015, TASK-014 | VERIFIED |
 | 26 | TASK-026 | Frontend: Angular workspace bootstrap | SDD-005 | UI-001 | TASK-001 | DONE |
 | 27 | TASK-027 | Frontend: HolidayApiService | SDD-005 | UI-001, INT-003 | TASK-026, TASK-024 | DONE |
 | 28 | TASK-028 | Frontend: Holiday grid and pagination | SDD-005 | UI-002 | TASK-027, TASK-019 | DONE |
