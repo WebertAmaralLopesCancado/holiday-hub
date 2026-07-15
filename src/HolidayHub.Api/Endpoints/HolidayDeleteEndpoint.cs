@@ -18,14 +18,7 @@ public static class HolidayDeleteEndpoint
         IHolidayService service,
         CancellationToken cancellationToken)
     {
-        try
-        {
-            await service.DeleteAsync(id, cancellationToken);
-            return Results.NoContent();
-        }
-        catch (HolidayNotFoundException)
-        {
-            return Results.NotFound();
-        }
+        await service.DeleteAsync(id, cancellationToken);
+        return Results.NoContent();
     }
 }

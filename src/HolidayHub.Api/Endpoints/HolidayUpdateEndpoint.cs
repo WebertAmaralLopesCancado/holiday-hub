@@ -22,31 +22,15 @@ public static class HolidayUpdateEndpoint
         IHolidayService service,
         CancellationToken cancellationToken)
     {
-        try
-        {
-            var holiday = await service.UpdateAsync(
-                id,
-                request.Name,
-                request.Date,
-                request.Description,
-                request.Legislation,
-                request.Type,
-                cancellationToken);
+        var holiday = await service.UpdateAsync(
+            id,
+            request.Name,
+            request.Date,
+            request.Description,
+            request.Legislation,
+            request.Type,
+            cancellationToken);
 
-            return Results.Ok(HolidayResponse.FromDomain(holiday));
-        }
-        catch (HolidayNotFoundException)
-        {
-            return Results.NotFound();
-        }
-        catch (ArgumentException exception)
-        {
-            var field = string.IsNullOrWhiteSpace(exception.ParamName)
-                ? "request"
-                : exception.ParamName;
-
-            return Results.ValidationProblem(
-                new Dictionary<string, string[]> { [field] = [exception.Message] });
-        }
+        return Results.Ok(HolidayResponse.FromDomain(holiday));
     }
 }

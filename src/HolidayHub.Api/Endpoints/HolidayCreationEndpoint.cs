@@ -22,31 +22,15 @@ public static class HolidayCreationEndpoint
         IHolidayService service,
         CancellationToken cancellationToken)
     {
-        try
-        {
-            var holiday = await service.CreateAsync(
-                request.Name,
-                request.Date,
-                request.Description,
-                request.Legislation,
-                request.Type,
-                cancellationToken);
+        var holiday = await service.CreateAsync(
+            request.Name,
+            request.Date,
+            request.Description,
+            request.Legislation,
+            request.Type,
+            cancellationToken);
 
-            var response = HolidayResponse.FromDomain(holiday);
-            return Results.Created($"/api/holidays/{holiday.Id}", response);
-        }
-        catch (HolidayNaturalKeyConflictException)
-        {
-            return Results.Conflict();
-        }
-        catch (ArgumentException exception)
-        {
-            var field = string.IsNullOrWhiteSpace(exception.ParamName)
-                ? "request"
-                : exception.ParamName;
-
-            return Results.ValidationProblem(
-                new Dictionary<string, string[]> { [field] = [exception.Message] });
-        }
+        var response = HolidayResponse.FromDomain(holiday);
+        return Results.Created($"/api/holidays/{holiday.Id}", response);
     }
 }

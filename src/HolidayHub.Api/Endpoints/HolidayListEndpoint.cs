@@ -29,7 +29,7 @@ public static class HolidayListEndpoint
     {
         if (page < 1)
         {
-            return Results.BadRequest();
+            throw new ArgumentException("Page must be at least 1.", nameof(page));
         }
 
         DateOnly? dateFilter = null;
@@ -42,7 +42,7 @@ public static class HolidayListEndpoint
                     DateTimeStyles.None,
                     out var parsedDate))
             {
-                return Results.BadRequest();
+                throw new ArgumentException("Date must use yyyy-MM-dd format.", nameof(date));
             }
 
             dateFilter = parsedDate;

@@ -1,5 +1,6 @@
 using HolidayHub.Api.Contracts;
 using HolidayHub.Application.Services;
+using HolidayHub.Application.Exceptions;
 
 namespace HolidayHub.Api.Endpoints;
 
@@ -20,8 +21,11 @@ public static class HolidayGetByIdEndpoint
     {
         var holiday = await service.GetByIdAsync(id, cancellationToken);
 
-        return holiday is null
-            ? Results.NotFound()
-            : Results.Ok(HolidayResponse.FromDomain(holiday));
+        if (holiday is null)
+        {
+            throw new HolidayNotFoundException(id);
+        }
+
+        return Results.Ok(HolidayResponse.FromDomain(holiday));
     }
 }
