@@ -17,6 +17,15 @@
 - Uma TASK somente poderá ser considerada VERIFIED após validação aplicável (Gemini e/ou Harness); DONE significa apenas que a implementação e os testes da própria TASK passam.
 - TASK-001, TASK-002, TASK-003, TASK-004, TASK-009 e TASK-012 estão VERIFIED; TASK-005, TASK-010 e TASK-013 estão DONE.
 
+## Deferred Wave Verification Mode
+
+- A implementação pode avançar por ondas quando a TASK predecessora estiver DONE.
+- O build e a regressão completa devem estar verdes antes do avanço para a próxima onda.
+- DONE registra conclusão da implementação e dos testes da TASK, mas não significa validação independente.
+- VERIFIED permanece reservado exclusivamente à validação independente do Gemini Antigravity.
+- Uma falha futura na validação independente pode exigir correções nas TASKs descendentes impactadas.
+- Cada TASK mantém obrigatoriamente seu próprio ciclo TDD e commit isolado.
+
 ## Task Index
 
 | Order | Task | Title | SDD | Requirements | Depends On | Initial Status |
