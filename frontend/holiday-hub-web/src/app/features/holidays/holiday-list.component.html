@@ -1,5 +1,14 @@
 <h1>Holiday management</h1>
 
+<label>
+  Nome
+  <input aria-label="Filtrar por nome" type="text" [value]="nameFilter()" (change)="nameChanged($any($event.target).value)" />
+</label>
+<label>
+  Data
+  <input aria-label="Filtrar por data" type="date" [value]="dateFilter()" (change)="dateChanged($any($event.target).value)" />
+</label>
+
 <table mat-table [dataSource]="items()">
   <ng-container matColumnDef="date">
     <th mat-header-cell *matHeaderCellDef>Data</th>

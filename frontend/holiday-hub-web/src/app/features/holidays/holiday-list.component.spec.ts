@@ -58,6 +58,36 @@ describe('HolidayListComponent grid and pagination', () => {
     expect(dialog.open).toHaveBeenCalledWith(expect.anything(), { data: firstPage.items[0] });
     expect(fixture.nativeElement.textContent).toContain('Natal atualizado');
   });
+
+  it('resets to page one and sends the name filter when it changes', () => {
+    const paginator = fixture.debugElement.query(By.css('mat-paginator'));
+    paginator.componentInstance.page.emit({ pageIndex: 1, pageSize: 5, length: 12 });
+    fixture.detectChanges();
+    const input: HTMLInputElement = fixture.debugElement.query(By.css('[aria-label="Filtrar por nome"]')).nativeElement;
+
+    input.value = 'natal';
+    input.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+
+    expect(api.getPaged).toHaveBeenLastCalledWith({ page: 1, pageSize: 5, name: 'natal' });
+    expect(paginator.componentInstance.pageIndex).toBe(0);
+  });
+
+  it('sends name and civil-date filters together without local filtering', () => {
+    const name: HTMLInputElement = fixture.debugElement.query(By.css('[aria-label="Filtrar por nome"]')).nativeElement;
+    const date: HTMLInputElement = fixture.debugElement.query(By.css('[aria-label="Filtrar por data"]')).nativeElement;
+    name.value = 'Natal';
+    name.dispatchEvent(new Event('change'));
+    date.value = '2026-12-25';
+    date.dispatchEvent(new Event('change'));
+
+    expect(api.getPaged).toHaveBeenLastCalledWith({
+      page: 1,
+      pageSize: 5,
+      name: 'Natal',
+      date: '2026-12-25',
+    });
+  });
 });
 
 const firstPage: PagedHolidayResponse = {

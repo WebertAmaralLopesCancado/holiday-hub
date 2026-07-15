@@ -20,6 +20,8 @@ export class HolidayListComponent implements OnInit {
   readonly items = signal<Holiday[]>([]);
   readonly totalCount = signal(0);
   readonly pageIndex = signal(0);
+  readonly nameFilter = signal('');
+  readonly dateFilter = signal('');
 
   ngOnInit(): void {
     this.loadPage(0);
@@ -27,6 +29,16 @@ export class HolidayListComponent implements OnInit {
 
   pageChanged(event: PageEvent): void {
     this.loadPage(event.pageIndex);
+  }
+
+  nameChanged(value: string): void {
+    this.nameFilter.set(value);
+    this.loadPage(0);
+  }
+
+  dateChanged(value: string): void {
+    this.dateFilter.set(value);
+    this.loadPage(0);
   }
 
   edit(holiday: Holiday): void {
@@ -46,8 +58,15 @@ export class HolidayListComponent implements OnInit {
   }
 
   private loadPage(pageIndex: number): void {
+    const name = this.nameFilter();
+    const date = this.dateFilter();
     this.holidayApi
-      .getPaged({ page: pageIndex + 1, pageSize: HolidayListComponent.pageSize })
+      .getPaged({
+        page: pageIndex + 1,
+        pageSize: HolidayListComponent.pageSize,
+        ...(name ? { name } : {}),
+        ...(date ? { date } : {}),
+      })
       .subscribe((result) => {
         this.items.set(result.items);
         this.totalCount.set(result.totalCount);
