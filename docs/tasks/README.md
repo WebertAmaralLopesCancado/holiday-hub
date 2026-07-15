@@ -15,7 +15,7 @@
 - Codex implementa a TASK entregue.
 - Gemini Antigravity realiza validação independente (testes complementares/Harness) após a implementação.
 - Uma TASK somente poderá ser considerada VERIFIED após validação aplicável (Gemini e/ou Harness); DONE significa apenas que a implementação e os testes da própria TASK passam.
-- TASK-001, TASK-002, TASK-003, TASK-004, TASK-009 e TASK-012 estão VERIFIED; TASK-005, TASK-006, TASK-007, TASK-008, TASK-010, TASK-011, TASK-013, TASK-014, TASK-015, TASK-016, TASK-017, TASK-018, TASK-019, TASK-020, TASK-021, TASK-022, TASK-023, TASK-024, TASK-025 e TASK-026 estão DONE.
+- TASK-001, TASK-002, TASK-003, TASK-004, TASK-009 e TASK-012 estão VERIFIED; TASK-005, TASK-006, TASK-007, TASK-008, TASK-010, TASK-011, TASK-013, TASK-014, TASK-015, TASK-016, TASK-017, TASK-018, TASK-019, TASK-020, TASK-021, TASK-022, TASK-023, TASK-024, TASK-025, TASK-026 e TASK-027 estão DONE.
 
 ## Deferred Wave Verification Mode
 
@@ -56,7 +56,7 @@
 | 24 | TASK-024 | Observability: health check endpoint | SDD-007 | NFR-003 | TASK-023 | DONE |
 | 25 | TASK-025 | Observability: Worker structured logging scenarios | SDD-007 | OPT-001 | TASK-015, TASK-014 | DONE |
 | 26 | TASK-026 | Frontend: Angular workspace bootstrap | SDD-005 | UI-001 | TASK-001 | DONE |
-| 27 | TASK-027 | Frontend: HolidayApiService | SDD-005 | UI-001, INT-003 | TASK-026, TASK-024 | BLOCKED |
+| 27 | TASK-027 | Frontend: HolidayApiService | SDD-005 | UI-001, INT-003 | TASK-026, TASK-024 | DONE |
 | 28 | TASK-028 | Frontend: Holiday grid and pagination | SDD-005 | UI-002 | TASK-027, TASK-019 | BLOCKED |
 | 29 | TASK-029 | Frontend: name and date filters | SDD-005 | UI-005, UI-006 | TASK-028 | BLOCKED |
 | 30 | TASK-030 | Frontend: loading, empty and error states | SDD-005 | NFR-005 | TASK-028 | BLOCKED |
