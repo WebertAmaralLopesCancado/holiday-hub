@@ -2,7 +2,7 @@
 
 ## Status
 
-READY
+DONE
 
 ## Objective
 
@@ -83,10 +83,10 @@ dotnet build
 
 ## Acceptance Checklist
 
-- [ ] TS-001 implementado e verde
-- [ ] build executado com sucesso
-- [ ] regressão dos testes existentes executada
-- [ ] nenhum requisito fora do escopo implementado
+- [x] TS-001 implementado e verde
+- [x] build executado com sucesso
+- [x] regressão dos testes existentes executada
+- [x] nenhum requisito fora do escopo implementado
 
 ## Harness Impact
 
