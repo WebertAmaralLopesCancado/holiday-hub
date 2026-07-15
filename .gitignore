@@ -32,3 +32,11 @@ coverage-*/
 *.db-wal
 *.sqlite
 *.sqlite3
+
+#docs
+input/Teste_Pratico_Dev 1.docx
+
+# Visual Studio user-specific project settings
+*.user
+
+

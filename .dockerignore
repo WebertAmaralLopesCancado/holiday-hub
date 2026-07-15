@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/.angular/
+**/.vs/
+**/.git/
+**/.gitignore
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/TestResults/
+**/coverage/
+docs/
+harness/
+.claude/
+.agents/

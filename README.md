@@ -55,7 +55,7 @@ docs/                          Requirements, ADRs, SDDs e TASKs
 - npm compatível com Angular CLI 21 (o workspace registra npm 11.11.0)
 - Windows PowerShell para executar o Harness conforme documentado
 
-Docker e SQL Server não são necessários.
+SQL Server não é necessário. Docker é opcional: a seção [Executando com Docker](#executando-com-docker) cobre a alternativa em container.
 
 ## Configuração
 
@@ -131,7 +131,41 @@ npm.cmd run build
 npm.cmd test -- --watch=false
 ```
 
-O `HolidayApiService` usa a rota relativa `/api/holidays`. O workspace atual não configura proxy de desenvolvimento e a API não configura CORS. Assim, `npm start` e a API em origens diferentes não formam, sozinhos, uma integração local funcional: para consumo integrado é necessário hospedar frontend e API sob a mesma origem ou fornecer externamente um reverse proxy que encaminhe `/api` para a API. Essa infraestrutura não está incluída no repositório.
+O `HolidayApiService` usa a rota relativa `/api/holidays`. O workspace atual não configura proxy de desenvolvimento e a API não configura CORS. Assim, `npm start` e a API em origens diferentes não formam, sozinhos, uma integração local funcional: para consumo integrado é necessário hospedar frontend e API sob a mesma origem ou fornecer externamente um reverse proxy que encaminhe `/api` para a API. O cenário Docker abaixo fornece esse reverse proxy.
+
+## Executando com Docker
+
+Pré-requisito: Docker com suporte a Compose (`docker compose` ou `docker-compose`).
+
+Na raiz do repositório:
+
+```powershell
+docker compose up --build
+```
+
+São iniciados três serviços:
+
+| Serviço | Descrição | Porta local |
+|---|---|---|
+| `api` | API HolidayHub | `http://localhost:8080` (Swagger em `/swagger`, Health em `/health`) |
+| `worker` | Worker de sincronização, aguarda a API ficar saudável antes de iniciar | sem porta exposta |
+| `frontend` | Build de produção do Angular servido por Nginx, com proxy reverso de `/api` e `/health` para o serviço `api` | `http://localhost:4200` |
+
+`api` e `worker` compartilham o mesmo arquivo SQLite através do volume nomeado `holidayhub-data` (montado em `/data` nos dois containers), resolvendo a exigência de connection string idêntica descrita em [Configuração](#configuração). O `frontend` resolve o gap de mesma origem citado acima: o Nginx serve os arquivos estáticos e encaminha `/api/*` e `/health` para `api:8080`, então o `HolidayApiService` funciona sem alterações e sem CORS.
+
+Para parar e remover os containers:
+
+```powershell
+docker compose down
+```
+
+Para também remover o volume com os dados do SQLite:
+
+```powershell
+docker compose down -v
+```
+
+Os Dockerfiles ficam em `src/HolidayHub.Api/Dockerfile`, `src/HolidayHub.Worker/Dockerfile` e `frontend/holiday-hub-web/Dockerfile`; a orquestração está em `docker-compose.yml` na raiz.
 
 ## Endpoints
 
@@ -193,7 +227,7 @@ As justificativas completas estão nos [ADRs](docs/adr/README.md) e [SDDs](docs/
 
 - Atualizar um Holiday para uma combinação `Date + Name` já existente não possui contrato HTTP explícito. A constraint única do SQLite pode gerar `DbUpdateException`, tratada atualmente como HTTP 500. É uma limitação conhecida, não o comportamento desejado de conflito.
 - O build de produção do frontend é aprovado, mas o initial bundle observado é aproximadamente 666.82 kB para um budget de warning de 500 kB.
-- A integração local frontend/API possui o gap de mesma origem descrito em “Executando o frontend”: não há proxy Angular nem CORS configurado.
+- A integração local frontend/API (fora do Docker) possui o gap de mesma origem descrito em “Executando o frontend”: não há proxy Angular nem CORS configurado. O cenário [Docker](#executando-com-docker) resolve isso via reverse proxy Nginx.
 
 ## Documentação adicional
 
