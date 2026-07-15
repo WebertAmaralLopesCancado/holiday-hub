@@ -6,11 +6,11 @@ READY
 
 ## Objective
 
-Criar a estrutura de solução .NET e o workspace Angular vazios, com os projetos e referências entre projetos definidos por ADR-001, sem nenhuma regra de negócio.
+Criar a estrutura de solução .NET vazia, com os projetos e referências entre projetos definidos por ADR-001, sem nenhuma regra de negócio.
 
 ## Why
 
-Nenhuma outra TASK pode existir sem a estrutura física de projetos e a direção de dependência (Domain ← Application ← Infrastructure/Api/Worker) estar corretamente configurada. Esta TASK materializa ADR-001 e viabiliza todas as demais.
+Nenhuma outra TASK de backend pode existir sem a estrutura física de projetos e a direção de dependência (Domain ← Application ← Infrastructure/Api/Worker) estar corretamente configurada. Esta TASK materializa ADR-001 e viabiliza todas as TASKs de backend subsequentes. O bootstrap do workspace Angular é uma responsabilidade técnica distinta (framework, gerenciador de pacotes e ferramentas de build totalmente diferentes) e pertence exclusivamente a TASK-026, mantendo esta TASK com um único contexto técnico coerente (.NET).
 
 ## Requirements
 
@@ -35,7 +35,7 @@ None.
 - Criar a solution .NET (`HolidayHub.sln`) com os projetos: `HolidayHub.Domain`, `HolidayHub.Application`, `HolidayHub.Infrastructure`, `HolidayHub.Api`, `HolidayHub.Worker`.
 - Criar os projetos de teste espelhados: `HolidayHub.Domain.Tests`, `HolidayHub.Application.Tests`, `HolidayHub.Infrastructure.Tests`, `HolidayHub.Api.Tests`.
 - Configurar as referências de projeto respeitando a direção de dependência de ADR-001: Domain sem dependências; Application → Domain; Infrastructure → Application, Domain; Api → Application, Infrastructure; Worker → Application, Infrastructure.
-- Criar o workspace Angular (`frontend/holiday-hub-web`) vazio, sem features implementadas.
+- Garantir `dotnet restore` bem-sucedido para toda a solução.
 - Adicionar um teste trivial (placeholder) em cada projeto de teste .NET, apenas para provar que o projeto de teste compila e executa.
 
 ## Out of Scope
@@ -43,6 +43,7 @@ None.
 - Qualquer entidade, interface, serviço, controller ou componente com comportamento de negócio.
 - Qualquer pacote de acesso a dados (EF Core) além do necessário para o projeto compilar vazio.
 - Configuração de CI/CD.
+- **Workspace Angular/frontend (`frontend/holiday-hub-web`), `package.json`, `angular.json` ou qualquer código TypeScript.** A criação e o bootstrap do workspace Angular são responsabilidade exclusiva de TASK-026 — esta TASK não cria, não configura e não builda nada relacionado a Angular/npm.
 
 ## TDD Cycle
 
@@ -71,16 +72,18 @@ Não aplicável nesta TASK (não há lógica a refatorar). Ajustes permitidos: n
   Then: todos os testes triviais passam.
 
 - **TS-003**
-  Given: o workspace Angular `frontend/holiday-hub-web` criado.
-  When: o build padrão do Angular CLI é executado.
-  Then: o build é concluído sem erros.
+  Given: a solução `HolidayHub.sln` com os projetos de produção referenciados conforme ADR-001.
+  When: as referências de projeto são inspecionadas (ex.: `dotnet list reference` por projeto, ou revisão dos `.csproj`).
+  Then: `HolidayHub.Domain` não referencia nenhum outro projeto; `HolidayHub.Application` referencia apenas `HolidayHub.Domain`; `HolidayHub.Infrastructure` referencia `HolidayHub.Application`/`HolidayHub.Domain`; `HolidayHub.Api` e `HolidayHub.Worker` referenciam `HolidayHub.Application`/`HolidayHub.Infrastructure` — nenhuma referência circular ou invertida existe.
+
+Nota sobre TS-001/TS-002/TS-003: são testes estruturais/triviais (scaffolding), não regras de negócio — sua única finalidade é provar que a solução restaura, compila, os projetos de teste executam, e a direção de dependência de ADR-001 é respeitada antes que qualquer TASK de Domain/Application seja iniciada. Nenhum teste de regra de negócio é criado nesta TASK.
 
 ## Implementation Notes
 
 - Direção de dependência obrigatória (ADR-001): `HolidayHub.Domain` não referencia nenhum outro projeto; `HolidayHub.Application` referencia apenas `HolidayHub.Domain`; `HolidayHub.Infrastructure` referencia `HolidayHub.Application` e `HolidayHub.Domain`; `HolidayHub.Api` e `HolidayHub.Worker` referenciam `HolidayHub.Application` e `HolidayHub.Infrastructure`.
 - Não adicionar pacotes NuGet de EF Core/HTTP/Polly nesta TASK — isso pertence às TASKs de Infrastructure (TASK-009 em diante).
 - Não criar controllers, entidades ou qualquer código de domínio — isso pertence às TASKs seguintes.
-- Angular: usar standalone components (sem NgModules), conforme ADR-008 — nesta TASK apenas o esqueleto do workspace, sem componentes de feature.
+- Esta TASK possui um único contexto técnico: a solução .NET. Nenhuma ferramenta, pacote ou artefato Angular/npm/TypeScript é tocado aqui — ver TASK-026.
 
 ## Expected Files
 
@@ -94,16 +97,14 @@ Não aplicável nesta TASK (não há lógica a refatorar). Ajustes permitidos: n
 - `tests/HolidayHub.Application.Tests/HolidayHub.Application.Tests.csproj`
 - `tests/HolidayHub.Infrastructure.Tests/HolidayHub.Infrastructure.Tests.csproj`
 - `tests/HolidayHub.Api.Tests/HolidayHub.Api.Tests.csproj`
-- `frontend/holiday-hub-web/` (workspace Angular gerado pelo CLI)
 
 ## Validation Commands
 
 ```
+dotnet restore
 dotnet build
 dotnet test
 ```
-
-(Comando de build do frontend conforme gerado pelo Angular CLI, ex.: `ng build`, executado dentro de `frontend/holiday-hub-web`.)
 
 ## Acceptance Checklist
 
@@ -113,6 +114,7 @@ dotnet test
 - [ ] build executado com sucesso
 - [ ] regressão dos testes existentes executada (não aplicável — primeira TASK)
 - [ ] nenhum requisito fora do escopo implementado
+- [ ] nenhum artefato Angular/npm/TypeScript foi criado por esta TASK
 
 ## Harness Impact
 
