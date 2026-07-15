@@ -51,10 +51,27 @@ public sealed class HolidaySyncWorker(
             .GetRequiredService<IHolidaySynchronizationService>();
         var transaction = scope.ServiceProvider.GetRequiredService<SynchronizationTransaction>();
         var syncYear = GetSyncYear();
+        SynchronizationResult? result = null;
+
+        logger.LogInformation(
+            "Holiday synchronization cycle started for sync year {SyncYear}.",
+            syncYear);
 
         await transaction.ExecuteAsync(
-            token => synchronizationService.SynchronizeAsync(syncYear, token),
+            async token => result = await synchronizationService.SynchronizeAsync(syncYear, token),
             ct);
+
+        if (result is null)
+        {
+            throw new InvalidOperationException("The synchronization cycle completed without a result.");
+        }
+
+        logger.LogInformation(
+            "Holiday synchronization cycle completed. Inserted {InsertedCount}, updated {UpdatedCount}, protected {ProtectedCount}, unresolved {UnresolvedCount}.",
+            result.InsertedCount,
+            result.UpdatedCount,
+            result.ProtectedCount,
+            result.UnresolvedCount);
     }
 
     private int GetSyncYear() => timeProvider.GetUtcNow().Year;
