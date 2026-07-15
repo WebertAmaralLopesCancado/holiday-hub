@@ -1,0 +1,63 @@
+# HolidayHub Implementation Tasks
+
+## Status Legend
+
+- READY
+- BLOCKED
+- IN PROGRESS
+- DONE
+- VERIFIED
+
+## Execution Rule
+
+- Uma TASK por vez é entregue ao Codex.
+- Desenvolvimento obrigatório com TDD (RED → GREEN → REFACTOR) sempre que a TASK envolver comportamento testável.
+- Codex implementa a TASK entregue.
+- Gemini Antigravity realiza validação independente (testes complementares/Harness) após a implementação.
+- Uma TASK somente poderá ser considerada VERIFIED após validação aplicável (Gemini e/ou Harness); DONE significa apenas que a implementação e os testes da própria TASK passam.
+- Nenhuma TASK deste índice está DONE ou VERIFIED nesta etapa — o código ainda não existe.
+
+## Task Index
+
+| Order | Task | Title | SDD | Requirements | Depends On | Initial Status |
+|-------|------|-------|-----|--------------|------------|-----------------|
+| 1 | TASK-001 | Bootstrap solution and project references | SDD-001 (ADR-001) | NFR-002 | None | READY |
+| 2 | TASK-002 | Domain: Holiday entity and invariants | SDD-001 | FR-001, DATA-001, NFR-002 | TASK-001 | BLOCKED |
+| 3 | TASK-003 | Application: ports and query/result DTOs | SDD-001 | FR-001, FR-002, FR-003, FR-004, FR-005, DATA-002, NFR-007 | TASK-001, TASK-002 | BLOCKED |
+| 4 | TASK-004 | Application: HolidayService.CreateAsync | SDD-001 | FR-001 | TASK-003 | BLOCKED |
+| 5 | TASK-005 | Application: HolidayService GetByIdAsync/GetPagedAsync | SDD-001 | FR-002, UI-002, UI-005, UI-006 | TASK-004 | BLOCKED |
+| 6 | TASK-006 | Application: HolidayService.UpdateAsync | SDD-001 | FR-003 | TASK-005 | BLOCKED |
+| 7 | TASK-007 | Application: HolidayService.DeleteAsync | SDD-001 | FR-004 | TASK-006 | BLOCKED |
+| 8 | TASK-008 | Application: HolidaySynchronizationService.SynchronizeAsync | SDD-001 | FR-005, DATA-002, NFR-007 | TASK-007 | BLOCKED |
+| 9 | TASK-009 | Infrastructure: DbContext, EF mapping and initial migration | SDD-002 | DATA-001, NFR-004, DEL-002 | TASK-003 | BLOCKED |
+| 10 | TASK-010 | Infrastructure: HolidayRepository implementation | SDD-002 | DATA-001, DATA-002, NFR-004 | TASK-009 | BLOCKED |
+| 11 | TASK-011 | Infrastructure: transactional synchronization batch | SDD-002 | DATA-002, NFR-004 | TASK-010 | BLOCKED |
+| 12 | TASK-012 | Infrastructure: external holiday API client (raw fetch) | SDD-003 | INT-001 | TASK-001, TASK-003 | BLOCKED |
+| 13 | TASK-013 | Infrastructure: external holiday date resolution mapping | SDD-003 | FR-005, INT-001, INT-002, DATA-002 | TASK-012 | BLOCKED |
+| 14 | TASK-014 | Infrastructure: external API HTTP resilience | SDD-003 | INT-001, INT-002, OPT-001 | TASK-013 | BLOCKED |
+| 15 | TASK-015 | Worker: BackgroundService orchestration | SDD-003 | FR-005, INT-002, DATA-002 | TASK-008, TASK-011, TASK-014 | BLOCKED |
+| 16 | TASK-016 | API: bootstrap, DI wiring and startup migration | SDD-004 | NFR-006, DEL-002 | TASK-007, TASK-011 | BLOCKED |
+| 17 | TASK-017 | API: POST /api/holidays | SDD-004 | FR-001 | TASK-016 | BLOCKED |
+| 18 | TASK-018 | API: GET /api/holidays/{id} | SDD-004 | FR-002 | TASK-017 | BLOCKED |
+| 19 | TASK-019 | API: GET /api/holidays (pagination and filters) | SDD-004 | FR-002, UI-002, UI-005, UI-006, NFR-006 | TASK-018 | BLOCKED |
+| 20 | TASK-020 | API: PUT /api/holidays/{id} | SDD-004 | FR-003 | TASK-019 | BLOCKED |
+| 21 | TASK-021 | API: DELETE /api/holidays/{id} | SDD-004 | FR-004 | TASK-020 | BLOCKED |
+| 22 | TASK-022 | API: OpenAPI/Swagger documentation | SDD-004 | OPT-003 | TASK-021 | BLOCKED |
+| 23 | TASK-023 | Observability: global exception handling and Problem Details | SDD-007 | OPT-001, NFR-003 | TASK-021 | BLOCKED |
+| 24 | TASK-024 | Observability: health check endpoint | SDD-007 | NFR-003 | TASK-023 | BLOCKED |
+| 25 | TASK-025 | Observability: Worker structured logging scenarios | SDD-007 | OPT-001 | TASK-015, TASK-014 | BLOCKED |
+| 26 | TASK-026 | Frontend: Angular workspace bootstrap | SDD-005 | UI-001 | TASK-001 | BLOCKED |
+| 27 | TASK-027 | Frontend: HolidayApiService | SDD-005 | UI-001, INT-003 | TASK-026, TASK-024 | BLOCKED |
+| 28 | TASK-028 | Frontend: Holiday grid and pagination | SDD-005 | UI-002 | TASK-027, TASK-019 | BLOCKED |
+| 29 | TASK-029 | Frontend: name and date filters | SDD-005 | UI-005, UI-006 | TASK-028 | BLOCKED |
+| 30 | TASK-030 | Frontend: loading, empty and error states | SDD-005 | NFR-005 | TASK-028 | BLOCKED |
+| 31 | TASK-031 | Frontend: edit dialog | SDD-005 | UI-003 | TASK-027, TASK-020 | BLOCKED |
+| 32 | TASK-032 | Frontend: delete confirmation flow | SDD-005 | UI-004 | TASK-028, TASK-021 | BLOCKED |
+| 33 | TASK-033 | Harness: consolidated execution of HC-001 to HC-019 | SDD-006 | OPT-002, NFR-001, NFR-005 | TASK-022, TASK-025, TASK-029, TASK-030, TASK-031, TASK-032 | BLOCKED |
+| 34 | TASK-034 | Documentation: final README | — (DEL-004, delivery logistics) | DEL-004 | TASK-033 | BLOCKED |
+
+## Notes
+
+- A ordem reflete a direção de dependência definida em ADR-001 (Domain → Application → Infrastructure → Worker/API → Frontend) e a distinção entre falha de payload e falha de resolução de registro individual definida em ADR-005 (revisado).
+- TASK-034 (README) implementa diretamente DEL-004 sem uma SDD associada, consistente com a decisão registrada em `docs/sdd/README.md`/`docs/TRACEABILITY.md` de que requisitos de logística de entrega (DEL-001, DEL-003, DEL-004) não exigem Software Design Document.
+- DEL-001 (código-fonte completo) e DEL-003 (link do repositório) não possuem TASK dedicada: o primeiro é satisfeito pela soma de todas as demais TASKs, o segundo é uma ação manual do responsável pela entrega, não uma implementação.
