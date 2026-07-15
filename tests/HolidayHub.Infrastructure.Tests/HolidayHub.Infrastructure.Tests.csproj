@@ -22,6 +22,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\HolidayHub.Infrastructure\HolidayHub.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\HolidayHub.Worker\HolidayHub.Worker.csproj" />
   </ItemGroup>
 
 </Project>
