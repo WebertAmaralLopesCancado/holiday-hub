@@ -51,4 +51,12 @@ public sealed class HolidayService(IHolidayRepository repository) : IHolidayServ
 
         return holiday;
     }
+
+    public async Task DeleteAsync(int id, CancellationToken ct)
+    {
+        var holiday = await repository.GetByIdAsync(id, ct)
+            ?? throw new HolidayNotFoundException(id);
+
+        await repository.DeleteAsync(holiday, ct);
+    }
 }

@@ -25,4 +25,6 @@ public interface IHolidayService
         string? legislation,
         string? type,
         CancellationToken ct);
+
+    Task DeleteAsync(int id, CancellationToken ct);
 }
