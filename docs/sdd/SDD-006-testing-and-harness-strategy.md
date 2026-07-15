@@ -54,9 +54,9 @@ O Harness (ADR-009) executa contra o **sistema real e montado** (processos build
 | HC-001 | SDD-001 | Edição manual sobrevive a um ciclo de sincronização subsequente. |
 | HC-002 | SDD-002 | Dados persistem entre reinícios do processo da API. |
 | HC-003 | SDD-002 | Constraint de unicidade da chave natural é respeitada após múltiplas sincronizações. |
-| HC-004 | SDD-003 | Worker popula o banco a partir da API externa real no startup. |
-| HC-005 | SDD-003 | Executar o ciclo de sincronização duas vezes é idempotente (sem duplicatas). |
-| HC-006 | SDD-003 | Feriado móvel não resolvível é ignorado sem derrubar o processo, com log de aviso. |
+| HC-004 | SDD-003 | Worker popula o banco a partir da API externa real no startup, para o `syncYear` corrente. |
+| HC-005 | SDD-003 | Executar o ciclo de sincronização duas vezes com o mesmo `syncYear` é idempotente (sem duplicatas). |
+| HC-006 | SDD-003 | Feriado não resolvível (ano ausente, `variableDates` vazio ou data em formato inválido) é ignorado sem derrubar o processo, com log de aviso. |
 | HC-007 | SDD-004 | API inicia e responde a uma requisição HTTP real. |
 | HC-008 | SDD-004 | `POST /api/holidays` cria um registro recuperável. |
 | HC-009 | SDD-004 | `GET /api/holidays/{id}` retorna um registro existente. |

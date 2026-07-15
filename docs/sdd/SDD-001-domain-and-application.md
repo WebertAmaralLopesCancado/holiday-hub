@@ -32,9 +32,9 @@ ADR-001 (Solution Architecture and Project Boundaries), ADR-002 (Domain Model Ap
 - Contratos HTTP (rotas, DTOs de request/response, status codes) (SDD-004).
 - Interface Angular (SDD-005).
 
-## ⚠ Architecture Review Required
+## Architecture Review Resolution
 
-A validação do payload real (`http://dadosbr.github.io/feriados/nacionais.json`, ver SDD-003 §"External Payload Validation") revelou que a API externa **não retorna uma data completa com ano** para feriados fixos (apenas `DD/MM`) e que feriados móveis (ex.: Sexta-Feira da Paixão) **não possuem uma data direta**, apenas um mapa `variableDates` de ano → `DD/MM` historicamente incompleto (a amostra observada cobre apenas até 2020). Isso não invalida a chave natural Data+Nome definida em **ADR-004**, nem a representação `DateOnly` definida em **ADR-007** — mas exige uma etapa de resolução de ano que nenhum ADR documentou explicitamente. Esta especificação assume, como resolução mínima e não presumida, a regra descrita em **BR-006** e no mapeamento detalhado em **SDD-003**. Esta suposição deverá ser formalmente confirmada (ou uma emenda ao ADR-004/ADR-007 deverá ser aberta) antes da implementação da TASK correspondente.
+A ambiguidade original registrada nesta seção (resolução de ano ausente no payload externo) foi formalmente revisada e resolvida em **ADR-004 (Architecture Review)**, **ADR-005 (Architecture Review)** e **ADR-007 (Architecture Review)**. A chave natural Data+Nome (ADR-004) e a representação `DateOnly` (ADR-007) foram confirmadas sem alteração; a mecânica de resolução de ano passou a ser formalmente parte de ADR-005, via um parâmetro explícito `syncYear` recebido por `IHolidaySynchronizationService.SynchronizeAsync`. Esta especificação (Business Rules, Acceptance Criteria, Data and Contracts abaixo) foi atualizada de acordo — **nenhuma revisão arquitetural adicional é necessária para este ponto**.
 
 ## Design
 
@@ -85,7 +85,11 @@ Ambos dependem exclusivamente de `IHolidayRepository` (e, no caso da sincroniza�
 
 ### Fluxo de sincronização (`IHolidaySynchronizationService.SynchronizeAsync`)
 
-Descrito em detalhe em **SDD-003** (Worker). Em termos de Application, o fluxo é: obter a lista de feriados já resolvidos (com data completa) via `IExternalHolidayApiClient`; para cada um, buscar por chave natural via `IHolidayRepository.GetByNaturalKeyAsync`; se não existir, inserir; se existir e `IsManuallyModified = false`, atualizar os campos descritivos (`Description`, `Legislation`, `Type`) — o `Name` e `Date` não mudam em uma atualização, pois são a própria chave natural usada para encontrar o registro; se existir e `IsManuallyModified = true`, não alterar nada (BR-005).
+Recebe `syncYear` (int) como parâmetro explícito (ADR-004/ADR-005, Architecture Review) — o ano nunca é inferido implicitamente dentro de Application; quem determina o ano corrente (via relógio do sistema) é o Worker (SDD-003), que o repassa a cada chamada. Isso torna o caso de uso testável com um ano literal, sem necessidade de mockar relógio nesta camada.
+
+Descrito em detalhe em **SDD-003** (Worker) o mapeamento do payload externo para o modelo resolvido usando `syncYear`. Em termos de Application, o fluxo é: obter a lista de feriados já resolvidos para `syncYear` (com data completa) via `IExternalHolidayApiClient`; para cada um, buscar por chave natural via `IHolidayRepository.GetByNaturalKeyAsync`; se não existir, inserir; se existir e `IsManuallyModified = false`, atualizar os campos descritivos (`Description`, `Legislation`, `Type`) — o `Name` e `Date` não mudam em uma atualização, pois são a própria chave natural usada para encontrar o registro; se existir e `IsManuallyModified = true`, não alterar nada (BR-005).
+
+**Transição de ano confirmada (ADR-004, Architecture Review):** como cada chamada resolve apenas a ocorrência de `syncYear`, o mesmo `Name` produz uma chave natural diferente a cada ano civil (`Date` distinta), resultando em uma nova linha inserida a cada ano — não em uma atualização da linha do ano anterior. Isso é o comportamento correto e esperado, não um defeito, e não compromete a idempotência: reexecutar `SynchronizeAsync` com o mesmo `syncYear` continua idempotente (BR-002/BR-012).
 
 ## Components
 
@@ -112,7 +116,7 @@ Descrito em detalhe em **SDD-003** (Worker). Em termos de Application, o fluxo �
 | `Type` | `string` | Yes | Mapeado do atributo externo `type` (ex.: `"feriado"`). |
 | `IsManuallyModified` | `bool` | No | Default `false`. Definido `true` somente por `UpdateAsync` (BR-004). |
 
-**Atributos do payload externo deliberadamente não persistidos:** `startTime`, `endTime` e `variableDates` (o mapa bruto). Justificativa: `startTime`/`endTime` são consistentemente vazios na fonte observada e representam um conceito de horário que ADR-007 exclui explicitamente da representação de data do feriado; persistir dois campos permanentemente vazios não atende a nenhum requisito funcional. `variableDates` é o mecanismo de **resolução** da data de feriados móveis (consumido durante o mapeamento do Worker, SDD-003), não um atributo da ocorrência já resolvida — uma vez resolvida a `Date` para o ano corrente, o mapa de outros anos não descreve aquela linha específica. Esta é uma decisão de mapeamento de dados, não uma nova decisão arquitetural: ela não contradiz DATA-001 (a tabela ainda contém os atributos funcionalmente relevantes retornados pela API para a ocorrência resolvida), mas está registrada explicitamente aqui para revisão, dado o ⚠ Architecture Review Required acima.
+**Atributos do payload externo deliberadamente não persistidos:** `startTime`, `endTime` e `variableDates` (o mapa bruto). Justificativa: `startTime`/`endTime` são consistentemente vazios na fonte observada e representam um conceito de horário que ADR-007 exclui explicitamente da representação de data do feriado; persistir dois campos permanentemente vazios não atende a nenhum requisito funcional. `variableDates` é o mecanismo de **resolução** da data de feriados móveis (consumido durante o mapeamento do Worker, SDD-003, usando `syncYear`), não um atributo da ocorrência já resolvida — uma vez resolvida a `Date` para `syncYear`, o mapa de outros anos não descreve aquela linha específica. Esta é uma decisão de mapeamento de dados, não uma nova decisão arquitetural — consistente com DATA-001 (a tabela ainda contém os atributos funcionalmente relevantes retornados pela API para a ocorrência resolvida) e confirmada pela revisão arquitetural registrada em ADR-004/ADR-005/ADR-007.
 
 ### `HolidayQuery` (parâmetros de consulta — contrato conceitual de Application)
 
@@ -151,7 +155,7 @@ Descrito em detalhe em **SDD-003** (Worker). Em termos de Application, o fluxo �
 
 ### `IHolidaySynchronizationService` (porta conceitual)
 
-- `Task<SynchronizationResult> SynchronizeAsync(CancellationToken ct)` — `SynchronizationResult` conceitual: contagem de inseridos, atualizados, protegidos (ignorados por edição manual) e não resolvidos (ver SDD-003).
+- `Task<SynchronizationResult> SynchronizeAsync(int syncYear, CancellationToken ct)` — `syncYear` é determinado pelo chamador (Worker, SDD-003) a partir do relógio do sistema, nunca inferido internamente por este serviço (ADR-004/ADR-005, Architecture Review). `SynchronizationResult` conceitual: contagem de inseridos, atualizados, protegidos (ignorados por edição manual) e não resolvidos — por ano ausente ou por formato de data inválido (ver SDD-003).
 
 ## Business Rules
 
@@ -160,11 +164,12 @@ Descrito em detalhe em **SDD-003** (Worker). Em termos de Application, o fluxo �
 - **BR-003**: Criar um `Holiday` manualmente com `(Date, Name)` já existente deve falhar com conflito — a criação manual não sobrescreve um registro existente.
 - **BR-004**: Editar um `Holiday` via `IHolidayService.UpdateAsync` sempre define `IsManuallyModified = true`, independentemente do valor anterior.
 - **BR-005**: A sincronização (`IHolidaySynchronizationService`) nunca modifica um `Holiday` cujo `IsManuallyModified` seja `true`; apenas insere registros novos ou atualiza registros com `IsManuallyModified = false`.
-- **BR-006**: A sincronização resolve a `Date` de cada feriado da fonte externa para o ano corrente do ciclo de execução: feriados fixos combinam `DD/MM` da fonte com o ano corrente; feriados móveis usam a entrada de `variableDates` correspondente ao ano corrente, se existir. Se não existir entrada para o ano corrente, aquele feriado específico é ignorado neste ciclo (não é inserido nem atualizado) e um aviso é registrado (ver SDD-003 BR-003.x para o detalhamento completo desta regra no nível do Worker).
+- **BR-006**: A sincronização resolve a `Date` de cada feriado da fonte externa combinando o insumo bruto da fonte (`DD/MM` fixo, ou a entrada de `variableDates` correspondente) com o `syncYear` recebido explicitamente como parâmetro de `SynchronizeAsync` (ADR-004/ADR-005, Architecture Review) — nunca com um ano inferido implicitamente. Um feriado cuja data (fixa ou de `variableDates`) não possa ser resolvida para `syncYear` — por ausência de entrada para aquele ano ou por formato de data inválido — é ignorado nesse ciclo (não é inserido nem atualizado) e um aviso é registrado (detalhamento completo no nível do Worker em SDD-003 BR-002 a BR-004).
 - **BR-007**: Excluir um `Holiday` remove o registro permanentemente; não há exclusão lógica (soft-delete).
 - **BR-008**: Consultas paginadas retornam os resultados ordenados por `Date` ascendente e, em caso de empate, por `Name` ascendente, garantindo paginação determinística.
 - **BR-009**: O filtro por nome (`NameFilter`) realiza correspondência parcial, sem diferenciar maiúsculas/minúsculas (`contains`, case-insensitive).
 - **BR-010**: O filtro por data (`DateFilter`) realiza correspondência exata (igualdade de data, não intervalo).
+- **BR-011**: A chave natural `(Date, Name)` é revalidada como correta após a resolução de ano: quando `syncYear` muda entre ciclos, o mesmo `Name` produz uma `Date` diferente, portanto uma nova linha é inserida (não uma atualização da linha do ano anterior) — comportamento confirmado, não um defeito (ADR-004, Architecture Review). A idempotência é preservada porque duas execuções com o **mesmo** `syncYear` sempre localizam e tratam o mesmo conjunto de linhas.
 
 ## Error Scenarios
 
@@ -175,7 +180,8 @@ Descrito em detalhe em **SDD-003** (Worker). Em termos de Application, o fluxo �
 | `UpdateAsync`/`DeleteAsync`/`GetByIdAsync` com `Id` inexistente | Retorno "não encontrado"; nenhuma alteração é realizada. |
 | `UpdateAsync` com `Name` vazio ou `Date` não informada | Falha de validação (BR-001); registro original permanece inalterado. |
 | Sincronização encontra registro com `IsManuallyModified = true` | Registro não é alterado (BR-005); contabilizado como "protegido" no resultado da sincronização. |
-| Sincronização encontra feriado móvel sem entrada para o ano corrente | Feriado ignorado neste ciclo (BR-006); contabilizado como "não resolvido"; demais feriados do ciclo não são afetados. |
+| Sincronização encontra feriado cuja data não pode ser resolvida para `syncYear` (ano ausente ou formato inválido) | Feriado ignorado neste ciclo (BR-006); contabilizado como "não resolvido"; demais feriados do ciclo não são afetados. |
+| Sincronização é executada com um `syncYear` diferente do usado no ciclo anterior | Feriados existentes do ano anterior permanecem inalterados; novos registros são inseridos para o novo `syncYear` (BR-011) — não é tratado como erro. |
 
 ## Acceptance Criteria
 
@@ -188,16 +194,19 @@ Descrito em detalhe em **SDD-003** (Worker). Em termos de Application, o fluxo �
 - **AC-007**: Dado um `Holiday` existente, quando `IHolidayService.DeleteAsync` é chamado com seu `Id`, então uma consulta subsequente por esse `Id` retorna "não encontrado".
 - **AC-008**: Dado três `Holiday` com o mesmo `Name` e datas diferentes, quando `GetPagedAsync` é chamado sem filtros, então os resultados retornam ordenados por `Date` ascendente.
 - **AC-009**: Dado um `Holiday` com `Name="Natal"`, quando `GetPagedAsync` é chamado com `NameFilter="natal"` (minúsculo), então o registro é retornado (correspondência case-insensitive).
-- **AC-010**: Dado um feriado móvel cuja `variableDates` não contém entrada para o ano corrente do ciclo de sincronização, quando `SynchronizeAsync` é executado, então nenhum registro é inserido/atualizado para esse feriado e o resultado da sincronização contabiliza esse item como não resolvido.
+- **AC-010**: Dado um feriado móvel cuja `variableDates` não contém entrada para `syncYear`, quando `SynchronizeAsync(syncYear, ...)` é executado, então nenhum registro é inserido/atualizado para esse feriado e o resultado da sincronização contabiliza esse item como não resolvido.
+- **AC-011**: Dado um `Holiday` persistido com `Date=2026-12-25, Name="Natal"`, quando `SynchronizeAsync(2027, ...)` é executado e a fonte retorna o mesmo `Name` com `date="25/12"`, então um **novo** registro é inserido com `Date=2027-12-25, Name="Natal"`, e o registro de 2026 permanece inalterado (confirma BR-011 — transição de ano).
+- **AC-012**: Dado que `SynchronizeAsync(2026, ...)` é executado duas vezes seguidas com o mesmo payload de origem, quando a segunda execução termina, então a contagem total de registros é idêntica à observada após a primeira execução (idempotência preservada para um mesmo `syncYear`).
 
 ## TDD Expectations
 
 Testes deverão ser escritos antes da implementação para, no mínimo:
 
-- Cada Business Rule (BR-001 a BR-010) isoladamente, no nível de Application, usando um fake/mock de `IHolidayRepository` (sem banco de dados real).
-- Cada Acceptance Criterion (AC-001 a AC-010).
+- Cada Business Rule (BR-001 a BR-011) isoladamente, no nível de Application, usando um fake/mock de `IHolidayRepository` (sem banco de dados real).
+- Cada Acceptance Criterion (AC-001 a AC-012).
 - O comportamento de ordenação determinística de `GetPagedAsync` (BR-008) com múltiplos empates de data.
-- O comportamento de `IHolidaySynchronizationService` para os três casos de resolução de data (feriado fixo, feriado móvel resolvido, feriado móvel não resolvido) usando um fake de `IExternalHolidayApiClient`.
+- O comportamento de `IHolidaySynchronizationService.SynchronizeAsync(syncYear, ...)` para os casos de resolução de data (feriado fixo, feriado móvel resolvido, feriado móvel não resolvido por ano ausente, feriado não resolvido por formato inválido) usando um fake de `IExternalHolidayApiClient` — `syncYear` é sempre passado como um literal `int` nesses testes, sem necessidade de mockar relógio nesta camada (a determinação do ano é responsabilidade do Worker, SDD-003).
+- O comportamento de transição de ano (AC-011) e idempotência dentro do mesmo ano (AC-012).
 
 ## Harness Evidence
 

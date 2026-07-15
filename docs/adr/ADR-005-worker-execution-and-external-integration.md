@@ -81,3 +81,30 @@ AQ-002, AQ-005, AQ-006
 - Definir o número de tentativas de retry, o algoritmo de backoff e o timeout exato da chamada HTTP.
 - Definir o formato e conteúdo dos logs estruturados emitidos em cada cenário (sucesso, falha transitória, falha definitiva, payload inválido).
 - Confirmar o schema real do payload de `nacionais.json` para validação de payload.
+
+## Architecture Review
+
+### Trigger
+
+Mesma validação do payload real descrita em ADR-004 (Architecture Review). A inspeção mostrou que o Worker precisa determinar explicitamente qual ano usar para resolver as datas de feriados fixos e móveis a cada ciclo — decisão que esta ADR não continha originalmente — e que o tratamento de "payload inválido" (já decidido acima) não distinguia, por si só, uma falha de payload inteiro de uma falha de resolução de um único registro.
+
+### Reviewed Decision
+
+1. **Determinação do ano de sincronização (`SyncYear`)**: a cada ciclo, o Worker determina `SyncYear` a partir do relógio do sistema (ano corrente no início do ciclo) e o repassa **explicitamente** como parâmetro para `IHolidaySynchronizationService.SynchronizeAsync(int syncYear, ...)` (SDD-001) — o ano nunca é inferido implicitamente dentro da camada de Application. Isso mantém o caso de uso testável com um ano literal, sem exigir mock de relógio na camada de Application (apenas o adaptador do Worker que lê "qual ano é agora" precisa de uma abstração de tempo testável, ex.: `TimeProvider` do .NET 8).
+
+2. **Resolução por tipo de feriado**:
+   - Feriado fixo (`date` não vazio, formato `DD/MM`): resolvido como `DateOnly(SyncYear, MM, DD)`.
+   - Feriado móvel (`date` vazio, `variableDates` populado): resolvido usando a entrada `variableDates[SyncYear.ToString()]`, quando existir e for um `DD/MM` válido.
+
+3. **Distinção formal entre duas classes de falha** (esclarece a Decision original acima, sem contradizê-la):
+   - **Falha de payload** (já prevista originalmente, mantida sem alteração): a resposta HTTP não é um JSON válido no formato esperado (array de objetos) → todo o ciclo é abandonado sem persistir nada, erro logado.
+   - **Falha de resolução de registro individual** (formalizada por esta revisão): um registro específico não pode ter sua data resolvida — por ausência de entrada para `SyncYear` em `variableDates` (incluindo o caso de `variableDates` vazio), ou por um valor de data (fixo ou de `variableDates`) que não corresponde a um `DD/MM` válido (ex.: dia/mês fora de intervalo). Nesses casos, **apenas aquele registro é ignorado** — os demais registros do ciclo continuam sendo processados normalmente — e um log de aviso identifica o `title` do feriado e o motivo (ano ausente vs. formato inválido). Isso **não** aborta o ciclo nem é tratado como falha de payload.
+   - Rejeitou-se persistir uma data "estimada" ou nula para um registro não resolvido: a coluna `Date` permanece `NOT NULL` (ADR-007/SDD-002), e inventar uma data não presente na fonte violaria a regra de não presumir dados não fornecidos.
+
+4. **Mudança de ano (transição) resolvida automaticamente**: como o Worker recalcula `SyncYear` a cada ciclo a partir do relógio do sistema, a transição de ano é tratada pela própria natureza recorrente do Worker (BR-008) — o primeiro ciclo executado após a virada do ano naturalmente passa a resolver o novo `SyncYear` e a inserir as novas ocorrências correspondentes (ver ADR-004 revisado), sem necessidade de lógica adicional de detecção de virada de ano.
+
+### Impact
+
+- **SDD-003**: Business Rules, Acceptance Criteria e o mapeamento (`ExternalHolidayDto` → modelo resolvido) atualizados para refletir `syncYear` como parâmetro explícito e a distinção formal entre falha de payload vs. falha de resolução de registro individual (incluindo o caso de formato de data inválido, antes não coberto explicitamente).
+- **SDD-001**: assinatura conceitual de `IHolidaySynchronizationService.SynchronizeAsync` atualizada para incluir `syncYear` como parâmetro explícito.
+- **Implementação futura**: o Worker deve calcular `SyncYear` via uma abstração de tempo testável (ex.: `TimeProvider`) e repassá-lo ao caso de uso a cada ciclo; nenhuma mudança na infraestrutura de resiliência HTTP (retry/timeout) já decidida.

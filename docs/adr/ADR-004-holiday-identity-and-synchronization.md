@@ -89,3 +89,23 @@ AQ-003, AQ-004, AQ-007
 - Confirmar, a partir do payload real de `nacionais.json`, os atributos disponíveis para compor a chave natural (Data, Nome, e eventual campo de tipo).
 - Definir o nome exato e o tipo do indicador de origem/edição manual na entidade e no schema.
 - Definir o comportamento exato de resposta da API quando uma tentativa de criação manual colidir com a chave natural de um registro existente.
+
+## Architecture Review
+
+### Trigger
+
+Durante a criação de SDD-001 e SDD-003, o payload real de `http://dadosbr.github.io/feriados/nacionais.json` foi obtido e inspecionado (não apenas assumido). A inspeção revelou que a API externa não fornece uma data completa (com ano): feriados fixos retornam apenas `"DD/MM"` (ex.: `"25/12"`), e feriados móveis retornam `date` vazio, apenas um mapa `variableDates` de anos históricos (a amostra observada cobre até 2020, sem garantia de conter o ano corrente). Isso levantou a questão de saber se a chave natural Data+Nome, tal como definida acima, permanecia válida uma vez que "Data" exigiria uma etapa de resolução de ano não prevista nesta decisão original.
+
+### Reviewed Decision
+
+A chave natural **permanece Data + Nome, sem alteração**. Fica formalmente esclarecido que, neste contexto, "Data" é sempre a `DateOnly` **já resolvida** para um ano de sincronização (`SyncYear`) específico — nunca o valor bruto retornado pela fonte (`"DD/MM"` ou uma entrada de `variableDates`). A determinação de `SyncYear` e a mecânica de resolução (feriado fixo vs. móvel, ano ausente, formato inválido) são definidas em **ADR-005 (revisado)**.
+
+Consequência explicitamente confirmada — **mudança de ano**: como cada ciclo de sincronização resolve a ocorrência apenas para o `SyncYear` daquele ciclo, o mesmo feriado (mesmo `Name`) produz uma nova combinação de chave natural a cada ano civil (`Date` diferente), resultando em uma **nova linha inserida**, não em uma atualização da linha do ano anterior. Este é o comportamento correto e esperado desta arquitetura — cada linha representa a ocorrência de um feriado em um ano civil específico — e não compromete a idempotência: reexecutar a sincronização para o mesmo `SyncYear` continua encontrando e tratando corretamente os registros já existentes daquele ano (upsert idempotente, ver Decision acima), e a transição para um novo `SyncYear` naturalmente insere novos registros em vez de colidir com os do ano anterior.
+
+Consequência já registrada permanece válida sem alteração: se a fonte externa renomear um feriado (`title`/`Name` muda), a chave natural muda e o upsert trata isso como um novo registro — comportamento inalterado por esta revisão.
+
+### Impact
+
+- **SDD-001**: `IHolidaySynchronizationService.SynchronizeAsync` passa a receber `syncYear` como parâmetro explícito (não mais implícito). Business Rules e Acceptance Criteria atualizados para tornar explícita a semântica de "Data resolvida por `SyncYear`" e para cobrir o cenário de transição de ano.
+- **SDD-003**: mantém a lógica de resolução já especificada provisoriamente (feriado fixo/móvel/ano ausente), agora formalmente respaldada por esta revisão e por ADR-005 (revisado); passa a repassar `syncYear` explicitamente ao invocar o caso de uso de sincronização.
+- **Implementação futura**: nenhuma mudança de schema (a coluna `Date` e o índice único `(Date, Name)` definidos em SDD-002 permanecem exatamente como especificados).

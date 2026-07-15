@@ -57,3 +57,17 @@ AQ-011
 - Definir o conversor de serialização JSON exato para `DateOnly` no contrato de API (System.Text.Json).
 - Definir o formato esperado de data recebido/enviado pelo frontend Angular e a formatação de exibição no grid.
 - Confirmar o formato de data retornado pelo payload de `nacionais.json` e o mapeamento para `DateOnly` no Worker.
+
+## Architecture Review
+
+### Trigger
+
+Mesma validação do payload real descrita em ADR-004/ADR-005 (Architecture Review). A revisão examinou especificamente se a representação `DateOnly` permanecia adequada, dado que a fonte externa não fornece diretamente uma data completa (feriados fixos sem ano; feriados móveis apenas com um mapa de anos históricos).
+
+### Reviewed Decision
+
+A decisão original é **mantida sem alteração**: `Holiday.Date` continua sendo `DateOnly` de ponta a ponta (Domain, persistência, contrato HTTP `yyyy-MM-dd`), sem componente de hora e sem timezone. A revisão esclarece que o problema identificado é de **origem do dado** (a fonte externa não informa o ano) e não de **representação** (uma vez resolvida, a data de um feriado continua sendo, corretamente, uma data civil completa). A etapa de composição do valor `DateOnly` a partir dos insumos da fonte (`DD/MM` + um ano de sincronização) é responsabilidade de ADR-004/ADR-005 (revisados) — nenhuma alternativa (`DateTime`, `DateTimeOffset`, ou uma representação sem ano) se mostrou necessária ou preferível.
+
+### Impact
+
+- Nenhum impacto adicional em SDD-001, SDD-003 ou SDD-004 além do já tratado em ADR-004/ADR-005 (revisados) — o contrato HTTP `yyyy-MM-dd` (SDD-004) e a exibição `dd/MM/yyyy` no frontend (SDD-005) permanecem inalterados.
