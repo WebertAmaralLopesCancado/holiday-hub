@@ -1,18 +1,22 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { MatTableModule } from '@angular/material/table';
 import { Holiday, HolidayApiService } from './holiday-api.service';
+import { HolidayEditDialogComponent } from './holiday-edit-dialog.component';
 
 @Component({
   selector: 'app-holiday-list',
-  imports: [MatTableModule, MatPaginatorModule],
+  imports: [MatTableModule, MatPaginatorModule, MatButtonModule],
   templateUrl: './holiday-list.component.html',
 })
 export class HolidayListComponent implements OnInit {
   private static readonly pageSize = 5;
   private readonly holidayApi = inject(HolidayApiService);
+  private readonly dialog = inject(MatDialog);
 
-  readonly displayedColumns = ['date', 'name', 'type'];
+  readonly displayedColumns = ['date', 'name', 'type', 'actions'];
   readonly items = signal<Holiday[]>([]);
   readonly totalCount = signal(0);
   readonly pageIndex = signal(0);
@@ -23,6 +27,17 @@ export class HolidayListComponent implements OnInit {
 
   pageChanged(event: PageEvent): void {
     this.loadPage(event.pageIndex);
+  }
+
+  edit(holiday: Holiday): void {
+    this.dialog
+      .open(HolidayEditDialogComponent, { data: holiday })
+      .afterClosed()
+      .subscribe((updated) => {
+        if (updated) {
+          this.items.update((items) => items.map((item) => (item.id === updated.id ? updated : item)));
+        }
+      });
   }
 
   formatCivilDate(value: string): string {

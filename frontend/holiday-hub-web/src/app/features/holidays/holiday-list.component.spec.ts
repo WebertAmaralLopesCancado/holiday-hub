@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
+import { MatDialog } from '@angular/material/dialog';
 import { of } from 'rxjs';
 import { HolidayApiService, PagedHolidayResponse } from './holiday-api.service';
 import { HolidayListComponent } from './holiday-list.component';
@@ -7,13 +8,18 @@ import { HolidayListComponent } from './holiday-list.component';
 describe('HolidayListComponent grid and pagination', () => {
   let fixture: ComponentFixture<HolidayListComponent>;
   let api: { getPaged: ReturnType<typeof vi.fn> };
+  let dialog: { open: ReturnType<typeof vi.fn> };
 
   beforeEach(async () => {
     api = { getPaged: vi.fn().mockReturnValue(of(firstPage)) };
+    dialog = { open: vi.fn().mockReturnValue({ afterClosed: () => of(undefined) }) };
 
     await TestBed.configureTestingModule({
       imports: [HolidayListComponent],
-      providers: [{ provide: HolidayApiService, useValue: api }],
+      providers: [
+        { provide: HolidayApiService, useValue: api },
+        { provide: MatDialog, useValue: dialog },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(HolidayListComponent);
@@ -40,6 +46,17 @@ describe('HolidayListComponent grid and pagination', () => {
     fixture.detectChanges();
 
     expect(api.getPaged).toHaveBeenLastCalledWith({ page: 2, pageSize: 5 });
+  });
+
+  it('opens the edit dialog with the selected holiday and reflects its result', () => {
+    const updated = { ...firstPage.items[0], name: 'Natal atualizado' };
+    dialog.open.mockReturnValue({ afterClosed: () => of(updated) });
+
+    fixture.debugElement.query(By.css('[aria-label="Editar Natal 1"]')).nativeElement.click();
+    fixture.detectChanges();
+
+    expect(dialog.open).toHaveBeenCalledWith(expect.anything(), { data: firstPage.items[0] });
+    expect(fixture.nativeElement.textContent).toContain('Natal atualizado');
   });
 });
 
