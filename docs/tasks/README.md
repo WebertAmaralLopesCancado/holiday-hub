@@ -15,7 +15,7 @@
 - Codex implementa a TASK entregue.
 - Gemini Antigravity realiza validação independente (testes complementares/Harness) após a implementação.
 - Uma TASK somente poderá ser considerada VERIFIED após validação aplicável (Gemini e/ou Harness); DONE significa apenas que a implementação e os testes da própria TASK passam.
-- TASK-001, TASK-002, TASK-003, TASK-004, TASK-009 e TASK-012 estão VERIFIED; TASK-005, TASK-006, TASK-007, TASK-008, TASK-010, TASK-011, TASK-013 e TASK-014 estão DONE.
+- TASK-001, TASK-002, TASK-003, TASK-004, TASK-009 e TASK-012 estão VERIFIED; TASK-005, TASK-006, TASK-007, TASK-008, TASK-010, TASK-011, TASK-013, TASK-014 e TASK-016 estão DONE.
 
 ## Deferred Wave Verification Mode
 
@@ -45,7 +45,7 @@
 | 13 | TASK-013 | Infrastructure: external holiday date resolution mapping | SDD-003 | FR-005, INT-001, INT-002, DATA-002 | TASK-012 | DONE |
 | 14 | TASK-014 | Infrastructure: external API HTTP resilience | SDD-003 | INT-001, INT-002, OPT-001 | TASK-013 | DONE |
 | 15 | TASK-015 | Worker: BackgroundService orchestration | SDD-003 | FR-005, INT-002, DATA-002 | TASK-008, TASK-011, TASK-014 | BLOCKED |
-| 16 | TASK-016 | API: bootstrap, DI wiring and startup migration | SDD-004 | NFR-006, DEL-002 | TASK-007, TASK-011 | BLOCKED |
+| 16 | TASK-016 | API: bootstrap, DI wiring and startup migration | SDD-004 | NFR-006, DEL-002 | TASK-007, TASK-011 | DONE |
 | 17 | TASK-017 | API: POST /api/holidays | SDD-004 | FR-001 | TASK-016 | BLOCKED |
 | 18 | TASK-018 | API: GET /api/holidays/{id} | SDD-004 | FR-002 | TASK-017 | BLOCKED |
 | 19 | TASK-019 | API: GET /api/holidays (pagination and filters) | SDD-004 | FR-002, UI-002, UI-005, UI-006, NFR-006 | TASK-018 | BLOCKED |
