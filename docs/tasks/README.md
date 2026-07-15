@@ -15,7 +15,7 @@
 - Codex implementa a TASK entregue.
 - Gemini Antigravity realiza validação independente (testes complementares/Harness) após a implementação.
 - Uma TASK somente poderá ser considerada VERIFIED após validação aplicável (Gemini e/ou Harness); DONE significa apenas que a implementação e os testes da própria TASK passam.
-- TASK-001, TASK-002, TASK-003, TASK-004, TASK-009 e TASK-012 estão VERIFIED; TASK-005, TASK-006, TASK-007, TASK-008, TASK-010, TASK-011, TASK-013, TASK-014, TASK-015, TASK-016, TASK-017, TASK-018, TASK-019, TASK-020, TASK-021, TASK-022, TASK-023, TASK-024, TASK-025, TASK-026, TASK-027, TASK-028, TASK-029, TASK-030, TASK-031 e TASK-032 estão DONE.
+- TASK-001, TASK-002, TASK-003, TASK-004, TASK-009 e TASK-012 estão VERIFIED; TASK-005, TASK-006, TASK-007, TASK-008, TASK-010, TASK-011, TASK-013, TASK-014, TASK-015, TASK-016, TASK-017, TASK-018, TASK-019, TASK-020, TASK-021, TASK-022, TASK-023, TASK-024, TASK-025, TASK-026, TASK-027, TASK-028, TASK-029, TASK-030, TASK-031, TASK-032 e TASK-033 estão DONE.
 
 ## Deferred Wave Verification Mode
 
@@ -62,7 +62,7 @@
 | 30 | TASK-030 | Frontend: loading, empty and error states | SDD-005 | NFR-005 | TASK-028 | DONE |
 | 31 | TASK-031 | Frontend: edit dialog | SDD-005 | UI-003 | TASK-027, TASK-020 | DONE |
 | 32 | TASK-032 | Frontend: delete confirmation flow | SDD-005 | UI-004 | TASK-028, TASK-021 | DONE |
-| 33 | TASK-033 | Harness: consolidated execution of HC-001 to HC-019 | SDD-006 | OPT-002, NFR-001, NFR-005 | TASK-022, TASK-025, TASK-029, TASK-030, TASK-031, TASK-032 | BLOCKED |
+| 33 | TASK-033 | Harness: consolidated execution of HC-001 to HC-019 | SDD-006 | OPT-002, NFR-001, NFR-005 | TASK-022, TASK-025, TASK-029, TASK-030, TASK-031, TASK-032 | DONE |
 | 34 | TASK-034 | Documentation: final README | — (DEL-004, delivery logistics) | DEL-004 | TASK-033 | BLOCKED |
 
 ## Notes

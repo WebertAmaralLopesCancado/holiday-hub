@@ -2,7 +2,7 @@
 
 ## Status
 
-BLOCKED
+DONE
 
 ## Objective
 
@@ -103,12 +103,12 @@ ng test
 
 ## Acceptance Checklist
 
-- [ ] TS-001 implementado e verde
-- [ ] TS-002 implementado e verde
-- [ ] build executado com sucesso
-- [ ] regressão dos testes existentes executada
-- [ ] nenhum requisito fora do escopo implementado
-- [ ] todos os HC-001 a HC-019 relatados (aprovado ou reprovado com evidência)
+- [x] TS-001 implementado e verde
+- [x] TS-002 implementado e verde
+- [x] build executado com sucesso
+- [x] regressão dos testes existentes executada
+- [x] nenhum requisito fora do escopo implementado
+- [x] todos os HC-001 a HC-019 relatados (aprovado ou reprovado com evidência)
 
 ## Harness Impact
 
