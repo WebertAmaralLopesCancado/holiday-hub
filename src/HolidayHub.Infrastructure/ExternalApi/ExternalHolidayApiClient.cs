@@ -1,26 +1,36 @@
-using System.Net.Http.Json;
+using HolidayHub.Application.Abstractions;
+using HolidayHub.Application.Models;
+using Microsoft.Extensions.Logging;
 
 namespace HolidayHub.Infrastructure.ExternalApi;
 
-public sealed class ExternalHolidayApiClient
+public sealed class ExternalHolidayApiClient(
+    ExternalHolidayRawClient rawClient,
+    HolidayDateResolver dateResolver,
+    ILogger<ExternalHolidayApiClient> logger) : IExternalHolidayApiClient
 {
-    public const string DefaultBaseUrl = "http://dadosbr.github.io/feriados/nacionais.json";
-
-    private readonly HttpClient _httpClient;
-
-    public ExternalHolidayApiClient(HttpClient httpClient)
-    {
-        _httpClient = httpClient;
-        _httpClient.BaseAddress ??= new Uri(DefaultBaseUrl);
-    }
-
-    public async Task<IReadOnlyList<ExternalHolidayDto>> GetRawHolidaysAsync(
+    public async Task<IReadOnlyList<ResolvedHoliday>> GetResolvedHolidaysAsync(
+        int syncYear,
         CancellationToken ct)
     {
-        using var response = await _httpClient.GetAsync(string.Empty, ct);
-        response.EnsureSuccessStatusCode();
+        var rawHolidays = await rawClient.GetRawHolidaysAsync(ct);
+        var resolvedHolidays = new List<ResolvedHoliday>(rawHolidays.Count);
 
-        return await response.Content.ReadFromJsonAsync<List<ExternalHolidayDto>>(cancellationToken: ct)
-            ?? [];
+        foreach (var rawHoliday in rawHolidays)
+        {
+            if (dateResolver.TryResolve(rawHoliday, syncYear, out var resolvedHoliday, out var reason))
+            {
+                resolvedHolidays.Add(resolvedHoliday);
+                continue;
+            }
+
+            logger.LogWarning(
+                "Holiday {HolidayTitle} was not resolved for sync year {SyncYear}: {Reason}.",
+                rawHoliday.Title,
+                syncYear,
+                reason);
+        }
+
+        return resolvedHolidays;
     }
 }

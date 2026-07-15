@@ -15,7 +15,7 @@
 - Codex implementa a TASK entregue.
 - Gemini Antigravity realiza validação independente (testes complementares/Harness) após a implementação.
 - Uma TASK somente poderá ser considerada VERIFIED após validação aplicável (Gemini e/ou Harness); DONE significa apenas que a implementação e os testes da própria TASK passam.
-- TASK-001, TASK-002, TASK-003, TASK-004, TASK-009 e TASK-012 estão VERIFIED; TASK-005 e TASK-010 estão DONE.
+- TASK-001, TASK-002, TASK-003, TASK-004, TASK-009 e TASK-012 estão VERIFIED; TASK-005, TASK-010 e TASK-013 estão DONE.
 
 ## Task Index
 
@@ -33,7 +33,7 @@
 | 10 | TASK-010 | Infrastructure: HolidayRepository implementation | SDD-002 | DATA-001, DATA-002, NFR-004 | TASK-009 | DONE |
 | 11 | TASK-011 | Infrastructure: transactional synchronization batch | SDD-002 | DATA-002, NFR-004 | TASK-010 | BLOCKED |
 | 12 | TASK-012 | Infrastructure: external holiday API client (raw fetch) | SDD-003 | INT-001 | TASK-001, TASK-003 | VERIFIED |
-| 13 | TASK-013 | Infrastructure: external holiday date resolution mapping | SDD-003 | FR-005, INT-001, INT-002, DATA-002 | TASK-012 | READY |
+| 13 | TASK-013 | Infrastructure: external holiday date resolution mapping | SDD-003 | FR-005, INT-001, INT-002, DATA-002 | TASK-012 | DONE |
 | 14 | TASK-014 | Infrastructure: external API HTTP resilience | SDD-003 | INT-001, INT-002, OPT-001 | TASK-013 | BLOCKED |
 | 15 | TASK-015 | Worker: BackgroundService orchestration | SDD-003 | FR-005, INT-002, DATA-002 | TASK-008, TASK-011, TASK-014 | BLOCKED |
 | 16 | TASK-016 | API: bootstrap, DI wiring and startup migration | SDD-004 | NFR-006, DEL-002 | TASK-007, TASK-011 | BLOCKED |

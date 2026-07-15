@@ -38,7 +38,7 @@ public class ExternalHolidayApiClientFetchTests
         {
             BaseAddress = new Uri("http://example.test/feriados/nacionais.json")
         };
-        var client = new ExternalHolidayApiClient(httpClient);
+        var client = new ExternalHolidayRawClient(httpClient);
 
         var holidays = await client.GetRawHolidaysAsync(default);
 
