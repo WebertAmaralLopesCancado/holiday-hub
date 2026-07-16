@@ -50,12 +50,9 @@ docs/                          Requirements, ADRs, SDDs e TASKs
 
 ## Pré-requisitos
 
-- .NET SDK 8
-- Node.js compatível com Angular 21: `^20.19.0`, `^22.12.0` ou `>=24.0.0`
-- npm compatível com Angular CLI 21 (o workspace registra npm 11.11.0)
-- Windows PowerShell para executar o Harness conforme documentado
+- Docker com suporte a Compose v2 (`docker compose`)
 
-SQL Server não é necessário. Docker é opcional: a seção [Executando com Docker](#executando-com-docker) cobre a alternativa em container.
+Este é o único caminho suportado para subir o projeto. Não é necessário instalar .NET SDK, Node.js ou npm na máquina host: os containers da API, Worker e frontend já empacotam tudo o que é preciso para build e execução. Windows PowerShell continua necessário apenas para rodar o [Harness](#harness), que valida os processos reais fora do Docker.
 
 ## Configuração
 
@@ -90,52 +87,7 @@ O projeto possui uma migration inicial em `src/HolidayHub.Infrastructure/Persist
 
 O schema possui índice único para a chave natural `Date + Name`. Arquivos locais `*.db`, `*.sqlite` e `*.sqlite3` são artefatos de execução e não devem ser versionados. Os testes de persistência usam SQLite real, não EF Core InMemory.
 
-## Executando a API
-
-Na raiz do repositório:
-
-```powershell
-dotnet restore HolidayHub.sln
-dotnet run --project src/HolidayHub.Api/HolidayHub.Api.csproj
-```
-
-O perfil `http` define `http://localhost:5253`; o perfil `https` também define `https://localhost:7255`. Confirme sempre as URLs efetivamente impressas pelo host. Em `Development`, a UI do Swagger fica em `/swagger`; o Health Check fica em `/health`.
-
-Exemplos com o perfil HTTP:
-
-- Swagger: `http://localhost:5253/swagger`
-- Health Check: `http://localhost:5253/health`
-
-## Executando o Worker
-
-Em outro terminal, na raiz do repositório:
-
-```powershell
-dotnet run --project src/HolidayHub.Worker/HolidayHub.Worker.csproj
-```
-
-O Worker aplica migrations, executa um ciclo imediatamente no startup e aguarda o intervalo configurado antes dos ciclos seguintes. O `syncYear` é obtido no início de cada ciclo. Encerre com `Ctrl+C`.
-
-## Executando o frontend
-
-```powershell
-cd frontend/holiday-hub-web
-npm install
-npm start
-```
-
-O servidor Angular informa sua URL no terminal; a rota funcional é `/holidays`. Para build e testes:
-
-```powershell
-npm.cmd run build
-npm.cmd test -- --watch=false
-```
-
-O `HolidayApiService` usa a rota relativa `/api/holidays`. O workspace atual não configura proxy de desenvolvimento e a API não configura CORS. Assim, `npm start` e a API em origens diferentes não formam, sozinhos, uma integração local funcional: para consumo integrado é necessário hospedar frontend e API sob a mesma origem ou fornecer externamente um reverse proxy que encaminhe `/api` para a API. O cenário Docker abaixo fornece esse reverse proxy.
-
 ## Executando com Docker
-
-Pré-requisito: Docker com suporte a Compose (`docker compose` ou `docker-compose`).
 
 Na raiz do repositório:
 
@@ -227,7 +179,7 @@ As justificativas completas estão nos [ADRs](docs/adr/README.md) e [SDDs](docs/
 
 - Atualizar um Holiday para uma combinação `Date + Name` já existente não possui contrato HTTP explícito. A constraint única do SQLite pode gerar `DbUpdateException`, tratada atualmente como HTTP 500. É uma limitação conhecida, não o comportamento desejado de conflito.
 - O build de produção do frontend é aprovado, mas o initial bundle observado é aproximadamente 666.82 kB para um budget de warning de 500 kB.
-- A integração local frontend/API (fora do Docker) possui o gap de mesma origem descrito em “Executando o frontend”: não há proxy Angular nem CORS configurado. O cenário [Docker](#executando-com-docker) resolve isso via reverse proxy Nginx.
+- A API não configura CORS e o frontend não define proxy de desenvolvimento. Fora do Docker, frontend e API em origens diferentes não formam, sozinhos, uma integração funcional. O cenário [Docker](#executando-com-docker) resolve isso: o Nginx do serviço `frontend` encaminha `/api/*` e `/health` para `api:8080`, mesma origem, sem CORS.
 
 ## Documentação adicional
 
